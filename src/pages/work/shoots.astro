@@ -1,0 +1,83 @@
+---
+// Photography & video portfolio. Content comes from src/data/shoots.js.
+import Base from '../../layouts/Base.astro';
+import { shootsWithWork, igUrl } from '../../data/shoots.js';
+import { graph, breadcrumbs, SITE } from '../../data/seo.js';
+import '../../styles/shoots.css';
+
+const clients = shootsWithWork();
+const empty = clients.length === 0;
+const hasIg = clients.some((c) => c.items.some((i) => i.ig));
+const title = 'Shoots & Reels: Fashion Photography and Reel Editing | Codvilo';
+const description = 'Photoshoots, campaign content and reel editing by Codvilo for fashion and lifestyle brands, with each client’s photos and reels.';
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const jsonld = graph(
+  { '@type': 'CollectionPage', url: `${SITE}/work/shoots/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` } },
+  breadcrumbs([['Home', '/'], ['Work', '/work/'], ['Shoots & reels', '/work/shoots/']]),
+);
+---
+<Base title={title} description={description} path="/work/shoots/" jsonld={jsonld} noindex={empty}>
+  <section class="sh-hero dark" data-theme="dark">
+    <div class="sh-hero__glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><a href="/work/">Work</a><span>/</span><span>Shoots &amp; reels</span></nav>
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Photography &amp; video</p>
+      <h1 class="display sh-hero__title" data-split>Shoots and reels <span class="tone">for brands that move.</span></h1>
+      <p class="sh-hero__lede" data-fade>Photoshoots, campaign content and reel editing for fashion and lifestyle brands. Tap a reel to hear it.</p>
+      {!empty && (
+        <ul class="sh-jump" data-fade>
+          {clients.map((c) => <li><a href={`#${c.handle}`}>{c.name}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  {clients.map((c, k) => (
+    <section class={`sh-client section ${k % 2 ? 'dark' : 'light'}`} id={c.handle} data-theme={k % 2 ? 'dark' : 'light'}>
+      <div class="wrap">
+        <header class="sh-client__head">
+          <div>
+            <p class={`tag${k % 2 ? ' tag--dark' : ''}`} data-fade><i class="tag__dots"></i>Client 0{k + 1}</p>
+            <h2 class="display sh-client__name" data-split>{c.name}</h2>
+            <ul class="sh-tags" data-fade>{c.work.map((w) => <li class="mono">{w}</li>)}</ul>
+          </div>
+          <a class={`btn ${k % 2 ? 'btn--secondary' : 'btn--secondary'}`} href={igUrl(c.handle)} target="_blank" rel="noopener" data-fade>@{c.handle} <Fragment set:html={ARR} /></a>
+        </header>
+        <div class="sh-grid">
+          {c.items.map((it, i) => (
+            it.ig ? (
+              <div class="sh-item sh-item--ig" data-fade>
+                <blockquote class="instagram-media" data-instgrm-permalink={it.ig} data-instgrm-version="14"><a href={it.ig} target="_blank" rel="noopener">View this post on Instagram</a></blockquote>
+              </div>
+            ) : it.video ? (
+              <figure class="sh-item sh-item--reel" data-fade>
+                <video src={it.video} poster={it.poster} muted loop playsinline preload="none" data-reel aria-label={it.alt || `${c.name} reel ${i + 1}`}></video>
+                <button class="sh-sound" type="button" aria-label="Play with sound" data-sound><span>Tap for sound</span></button>
+              </figure>
+            ) : (
+              <figure class="sh-item sh-item--photo" data-fade>
+                <img src={it.img} alt={it.alt || `${c.name} photoshoot by Codvilo, image ${i + 1}`} loading="lazy" decoding="async" />
+              </figure>
+            )
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="cta cta--mini dark" data-theme="dark">
+    <div class="wrap cta__inner">
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Next step</p>
+      <h2 class="display cta__title" data-split>Need a shoot <span class="tone">or reels?</span></h2>
+      <div class="hero__cta" data-fade>
+        <a class="btn btn--primary btn--lg" href="/contact/?service=photography-video">Start a project <Fragment set:html={ARR} /></a>
+        <a class="btn btn--secondary btn--lg" href="/services/photography-video/">Photography &amp; video service</a>
+      </div>
+    </div>
+  </section>
+  {hasIg && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
+  <script>
+    import '../../scripts/sub.js';
+    import '../../scripts/shoots.js';
+  </script>
+</Base>

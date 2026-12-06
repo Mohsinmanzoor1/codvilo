@@ -227,4 +227,39 @@ export const services = [
   },
 ];
 
+services.push({
+  slug: 'photography-video',
+  nav: 'Photography & video',
+  short: 'Photography & video',
+  title: 'Photography, Video & Reel Editing',
+  seoTitle: 'Fashion & Product Photography, Video and Reel Editing | Codvilo',
+  description: 'Product and fashion photoshoots, campaign shoots, video production and reel editing for brands that sell on Instagram, TikTok and their own store. By Codvilo.',
+  eyebrow: 'Photography & video',
+  h1: 'Shoots and reels <span class="tone">that stop the scroll.</span>',
+  lede: 'We plan and shoot product and fashion content, then edit it into photos and reels made for Instagram, TikTok and your store, so every drop looks as good as it is.',
+  clients: true,
+  for: ['Fashion and lifestyle brands launching new collections', 'Stores that need product photos for Shopify or WooCommerce', 'Brands that want a steady supply of reels', 'Teams with raw footage that needs professional editing'],
+  features: [
+    { t: 'Product photography', d: 'Clean, consistent product shots for your store, ads and marketplaces.' },
+    { t: 'Fashion & lookbook shoots', d: 'Model and lookbook shoots planned around your collection and brand mood.' },
+    { t: 'Campaign shoots', d: 'Concept, styling direction and shoot for launches, Eid, sales and seasonal drops.' },
+    { t: 'Reel production', d: 'Short-form videos planned and shot vertically, made to hold attention in the first second.' },
+    { t: 'Video & reel editing', d: 'Cuts, pacing, transitions, colour, captions and music, edited to your brand style.' },
+    { t: 'Content packs', d: 'Photos and reels delivered ready to post, sized for feed, stories, reels and your store.' },
+  ],
+  process: [
+    { t: 'Brief', d: 'Products, mood, references and where the content will be used.' },
+    { t: 'Plan', d: 'Shot list, styling direction and schedule.' },
+    { t: 'Shoot', d: 'Photos and footage captured on the day.' },
+    { t: 'Edit & deliver', d: 'Retouched photos and edited reels, ready to post.' },
+  ],
+  projects: [],
+  faq: [
+    { q: 'What kind of shoots do you do?', a: 'Product photography, fashion and lookbook shoots, campaign shoots and short-form video for reels and TikTok.' },
+    { q: 'Can you only edit reels if I already have footage?', a: 'Yes. Send us your raw footage and we will edit it into reels with pacing, transitions, colour, captions and music in your brand style.' },
+    { q: 'Do you deliver content sized for Instagram and my store?', a: 'Yes. Photos and videos are delivered in the sizes you need for feed posts, stories, reels, ads and product pages.' },
+    { q: 'How much does a shoot cost?', a: 'It depends on the number of products, looks and reels. Tell us what you need and we will send a clear quote.' },
+  ],
+});
+
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));

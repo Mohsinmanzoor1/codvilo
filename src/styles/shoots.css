@@ -1,0 +1,37 @@
+/* ===== Shoots & reels portfolio ===== */
+.sh-hero { position: relative; overflow: hidden; isolation: isolate; padding: clamp(140px, 18vh, 190px) 0 clamp(80px, 10vw, 120px);
+  background: radial-gradient(110% 80% at 85% 100%, #2a1a7a 0%, #160d45 30%, #07060f 64%, #050507 100%); }
+.sh-hero__glow { position: absolute; z-index: -1; right: -12vw; bottom: -30vh; width: 70vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(123, 92, 255, 0.45), transparent); filter: blur(30px); }
+.sh-hero .crumbs { margin-bottom: 26px; }
+.sh-hero .crumbs a { color: rgba(245, 244, 240, 0.85); }
+.sh-hero__title { font-size: clamp(42px, 6.2vw, 92px); font-weight: 450; line-height: 1; letter-spacing: -0.045em; max-width: 12em; }
+.sh-hero__title .tone { color: var(--muted-dark); }
+.sh-hero__lede { margin-top: 24px; max-width: 34em; font-size: clamp(16px, 1.35vw, 19px); color: rgba(245, 244, 240, 0.78); }
+.sh-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
+.sh-jump a { display: inline-block; padding: 9px 16px; border-radius: 99px; border: 1px solid rgba(245, 244, 240, 0.25); color: #f3f2ee; font-size: 14px; transition: border-color 0.3s, background-color 0.3s; }
+.sh-jump a:hover { border-color: #8f82ff; background: rgba(107, 92, 255, 0.15); }
+
+.sh-client__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
+.sh-client__name { font-size: clamp(36px, 4.6vw, 64px); font-weight: 450; letter-spacing: -0.045em; line-height: 1; }
+.sh-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.sh-tags li { font-size: 11px; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.dark .sh-tags li { border-color: var(--line-dark); color: var(--muted-dark); }
+
+.sh-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: start; }
+.sh-item { margin: 0; position: relative; overflow: hidden; border-radius: 16px; background: #141418; }
+.sh-item--photo { aspect-ratio: 4 / 5; }
+.sh-item--reel { aspect-ratio: 9 / 16; }
+.sh-item img, .sh-item video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.sh-item--photo:hover img { transform: scale(1.04); }
+.sh-item--ig { background: transparent; border-radius: 12px; }
+.sh-item--ig .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; max-width: none !important; }
+.sh-sound { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start; padding: 14px; background: linear-gradient(180deg, transparent 70%, rgba(0, 0, 0, 0.45)); }
+.sh-sound span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; padding: 6px 10px; border-radius: 99px; background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color 0.3s; }
+.sh-item--reel.is-sound .sh-sound span { background: #6b5cff; }
+.sh-item--reel.is-sound .sh-sound span::after { content: ' · on'; }
+
+@media (max-width: 1000px) { .sh-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) {
+  .sh-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .sh-client__head { flex-direction: column; align-items: flex-start; }
+}

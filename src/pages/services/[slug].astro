@@ -4,6 +4,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import OfferCard from '../../components/OfferCard.astro';
 import { services, SHOPIFY_OFFER, dealActive } from '../../data/services.js';
 import { projects } from '../../data/projects.js';
+import { shootClients, igUrl, shootsWithWork } from '../../data/shoots.js';
 import { graph, breadcrumbs, SITE } from '../../data/seo.js';
 import '../../styles/services.css';
 
@@ -80,6 +81,31 @@ const jsonld = graph(
       </div>
     </div>
   </section>
+
+  {s.clients && (
+    <section class="section dark svc-clients" data-theme="dark">
+      <div class="wrap">
+        <div class="fw__head">
+          <div>
+            <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Clients</p>
+            <h2 class="display h2" data-split>Brands we’ve <span class="tone">shot for.</span></h2>
+          </div>
+          {shootsWithWork().length > 0 && <a class="btn btn--primary" href="/work/shoots/" data-fade>See shoots &amp; reels <Fragment set:html={ARR} /></a>}
+        </div>
+        <ul class="svc-clients__list">
+          {shootClients.map((c) => (
+            <li data-fade>
+              <a href={igUrl(c.handle)} target="_blank" rel="noopener">
+                <span class="display">{c.name}</span>
+                <small class="mono">@{c.handle}</small>
+                <Fragment set:html={ARR} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   {s.offer && (
     <section class="section dark svc-pricing" id="pricing" data-theme="dark">

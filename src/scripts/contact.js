@@ -46,6 +46,7 @@ const PRESETS = {
   'website-design': { chips: ['Web design & development'] },
   'branding': { chips: ['Brand identity'] },
   'paid-ads': { chips: ['Paid advertising'] },
+  'photography-video': { chips: ['Social media'], msg: 'Hi, I need a photoshoot / reel editing. ' },
 };
 const preset = PRESETS[new URLSearchParams(location.search).get('service')];
 let offer = '';
