@@ -3,6 +3,7 @@
 import { projects } from '../data/projects.js';
 import { SITE, EMAIL, BEHANCE, FAQ } from '../data/seo.js';
 import { services, SHOPIFY_OFFER as O, dealActive } from '../data/services.js';
+import { guides } from '../data/guides.js';
 const usd = (n) => 'US$' + n;
 
 export function GET() {
@@ -31,6 +32,14 @@ ${services.map((s) => `- [${s.title}](${SITE}/services/${s.slug}/): ${s.descript
 2. Design: wireframes, visual direction and clickable prototypes before production starts.
 3. Build: clean, tested, fast builds connected to the client's tools and checked on real devices.
 4. Grow: content, ads and optimisation in monthly cycles, measured against the goals set on day one.
+
+## Guides
+
+${guides.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/): ${g.answer}`).join('\n')}
+
+## About
+
+- [About Codvilo and Mohsin Manzoor](${SITE}/about/)
 
 ## Case studies
 

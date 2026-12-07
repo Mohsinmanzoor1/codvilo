@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import { guides } from '../../data/guides.js';
+import { graph, breadcrumbs, SITE } from '../../data/seo.js';
+import '../../styles/guides.css';
+
+export function getStaticPaths() {
+  return guides.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props;
+const url = `${SITE}/guides/${g.slug}/`;
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const nice = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const labelFor = (href) => ({
+  '/services/shopify-development/': 'Shopify store design & development',
+  '/services/woocommerce-development/': 'WooCommerce development',
+  '/services/woocommerce-to-shopify-migration/': 'WooCommerce to Shopify migration',
+  '/services/photography-video/': 'Product photography & reels',
+  '/free-store-audit/': 'Free store audit',
+  '/guides/shopify-vs-woocommerce/': 'Guide: Shopify vs WooCommerce',
+  '/guides/shopify-store-cost/': 'Guide: How much a Shopify store costs',
+  '/guides/shopify-store-not-getting-sales/': 'Guide: Store not getting sales?',
+}[href] || href);
+const others = guides.filter((x) => x.slug !== g.slug);
+const jsonld = graph(
+  {
+    '@type': 'Article', '@id': `${url}#article`, url, headline: g.title, description: g.description, abstract: g.answer,
+    datePublished: g.published, dateModified: g.updated, inLanguage: 'en', image: `${SITE}/og.jpg`,
+    author: { '@id': `${SITE}/#founder` }, publisher: { '@id': `${SITE}/#organization` }, isPartOf: { '@id': `${SITE}/#website` },
+    mainEntityOfPage: url,
+    ...(g.sources.length ? { citation: g.sources.map((s) => s.url) } : {}),
+  },
+  { '@type': 'FAQPage', mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  breadcrumbs([['Home', '/'], ['Guides', '/guides/'], [g.title, `/guides/${g.slug}/`]]),
+);
+---
+<Base title={g.seoTitle} description={g.description} path={`/guides/${g.slug}/`} ogType="article" jsonld={jsonld}>
+  <article class="guide">
+    <header class="gd-hero dark" data-theme="dark">
+      <div class="wrap gd-narrow">
+        <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a></nav>
+        <p class="tag tag--dark" data-fade><i class="tag__dots"></i>{g.eyebrow}</p>
+        <h1 class="display gd-title" data-split>{g.title}</h1>
+        <p class="gd-meta mono" data-fade>By <a href="/about/">Mohsin Manzoor</a> · Updated <time datetime={g.updated}>{nice(g.updated)}</time> · {g.readMins} min read</p>
+      </div>
+    </header>
+
+    <div class="gd-body light" data-theme="light">
+      <div class="wrap gd-layout">
+        <aside class="gd-toc" aria-label="On this page">
+          <p class="mono">On this page</p>
+          <ol>{g.sections.map((s, i) => <li><a href={`#s${i + 1}`}>{s.h}</a></li>)}<li><a href="#faq">FAQ</a></li></ol>
+        </aside>
+
+        <div class="gd-content">
+          <div class="gd-answer" data-fade>
+            <p class="mono">Short answer</p>
+            <p>{g.answer}</p>
+          </div>
+
+          {g.sections.map((s, i) => (
+            <section id={`s${i + 1}`} class="gd-sec">
+              <h2>{s.h}</h2>
+              {(s.p || []).map((t) => <p>{t}</p>)}
+              {s.list && <ul class="gd-list">{s.list.map((t) => <li set:html={t} />)}</ul>}
+              {s.table && (
+                <div class="gd-table" role="region" aria-label={s.h} tabindex="0">
+                  <table>
+                    <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                    <tbody>{s.table.rows.map((r) => <tr>{r.map((c, j) => (j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ))}
+
+          <aside class="gd-cta dark" data-fade>
+            <p class="tag tag--dark"><i class="tag__dots"></i>Codvilo</p>
+            <p class="display">{g.cta.text}</p>
+            <a class="btn btn--primary btn--lg" href={g.cta.href}>Find out more <Fragment set:html={ARR} /></a>
+          </aside>
+
+          <section id="faq" class="gd-sec">
+            <h2>Frequently asked questions</h2>
+            <div class="faq__list">
+              {g.faq.map((f, i) => (
+                <details class="faq__item" open={i === 0}>
+                  <summary><h3>{f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+                  <div class="faq__a"><p>{f.a}</p></div>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          {g.sources.length > 0 && (
+            <p class="gd-sources">Sources: {g.sources.map((s, i) => <Fragment>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></Fragment>)}. Prices checked {nice(g.updated)}.</p>
+          )}
+
+          <div class="gd-author" data-fade>
+            <img src="/about/mohsin-manzoor.webp" width="64" height="64" alt="Mohsin Manzoor" loading="lazy" />
+            <div>
+              <p><b>Mohsin Manzoor</b>, founder of Codvilo</p>
+              <p>UI/UX and product designer who builds Shopify and WooCommerce stores, websites and brands for clients worldwide. <a href="/about/">About Codvilo</a></p>
+            </div>
+          </div>
+
+          <nav class="gd-related" aria-label="Related">
+            <p class="mono">Related</p>
+            <ul>{g.related.map((h) => <li><a href={h}>{labelFor(h)} <Fragment set:html={ARR} /></a></li>)}</ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <section class="section light gd-more" data-theme="light">
+      <div class="wrap">
+        <p class="tag" data-fade><i class="tag__dots"></i>More guides</p>
+        <div class="gd-cards">
+          {others.map((o) => (
+            <a class="gd-card" href={`/guides/${o.slug}/`} data-fade>
+              <span class="mono">{o.eyebrow}</span>
+              <h2 class="display">{o.title}</h2>
+              <span class="gd-card__go">Read guide <Fragment set:html={ARR} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+  <script>
+    import '../../scripts/sub.js';
+  </script>
+</Base>

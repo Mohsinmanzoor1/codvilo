@@ -6,6 +6,7 @@ import { services, SHOPIFY_OFFER, dealActive } from '../../data/services.js';
 import { projects } from '../../data/projects.js';
 import { shootClients, igUrl, shootsWithWork } from '../../data/shoots.js';
 import { graph, breadcrumbs, SITE } from '../../data/seo.js';
+import { guides } from '../../data/guides.js';
 import '../../styles/services.css';
 
 export function getStaticPaths() {
@@ -16,6 +17,7 @@ const url = `${SITE}/services/${s.slug}/`;
 const related = s.projects.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
 const others = services.filter((x) => x.slug !== s.slug);
 const live = dealActive();
+const svcGuides = s.short === 'Ecommerce solutions' ? guides : [];
 const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
 const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
@@ -172,6 +174,14 @@ const jsonld = graph(
       <ul class="svc-more__list">
         {others.map((o) => <li><a href={`/services/${o.slug}/`}><span>{o.nav}</span><Fragment set:html={ARR} /></a></li>)}
       </ul>
+      {svcGuides.length > 0 && (
+        <Fragment>
+          <p class="tag" data-fade style="margin-top:48px"><i class="tag__dots"></i>Helpful guides</p>
+          <ul class="svc-more__list">
+            {svcGuides.map((g) => <li><a href={`/guides/${g.slug}/`}><span>{g.title}</span><Fragment set:html={ARR} /></a></li>)}
+          </ul>
+        </Fragment>
+      )}
     </div>
   </section>
 

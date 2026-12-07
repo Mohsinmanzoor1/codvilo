@@ -3,6 +3,7 @@ import { projects } from '../data/projects.js';
 import { SITE } from '../data/seo.js';
 import { services } from '../data/services.js';
 import { shootsWithWork } from '../data/shoots.js';
+import { guides } from '../data/guides.js';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -14,6 +15,9 @@ export function GET() {
     { loc: '/services/', priority: '0.9', freq: 'monthly' },
     ...services.map((s) => ({ loc: `/services/${s.slug}/`, priority: s.offer ? '0.9' : '0.8', freq: 'weekly' })),
     { loc: '/free-store-audit/', priority: '0.8', freq: 'monthly' },
+    { loc: '/about/', priority: '0.7', freq: 'monthly' },
+    { loc: '/guides/', priority: '0.7', freq: 'weekly' },
+    ...guides.map((g) => ({ loc: `/guides/${g.slug}/`, priority: '0.7', freq: 'monthly' })),
     ...(shootsWithWork().length ? [{ loc: '/work/shoots/', priority: '0.8', freq: 'monthly' }] : []),
     { loc: '/contact/', priority: '0.8', freq: 'monthly' },
     ...projects.map((p) => ({ loc: `/work/${p.slug}/`, priority: '0.7', freq: 'monthly', images: p.images.slice(0, 6).map((i, k) => ({ src: i.src, title: k === 0 ? `${p.title}: ${p.subtitle}` : `${p.title} case study image ${k + 1}` })) })),

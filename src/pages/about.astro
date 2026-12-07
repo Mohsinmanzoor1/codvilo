@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import AboutStudio from '../components/AboutStudio.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects.js';
+import { graph, breadcrumbs, SITE, BEHANCE, EMAIL } from '../data/seo.js';
+import { guides } from '../data/guides.js';
+import '../styles/guides.css';
+
+const title = 'About Codvilo & Founder Mohsin Manzoor | Codvilo';
+const description = 'Codvilo is a design and development studio founded by Mohsin Manzoor, building Shopify stores, websites, brands and content for clients worldwide.';
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const values = [
+  { t: 'You work with the founder', d: 'No account managers or hand-offs. Mohsin is on every project, from the first call to launch.' },
+  { t: 'Design first, then build', d: 'Every store and site is designed properly before a line of code is written, so it looks premium and works.' },
+  { t: 'Clear prices, clear scope', d: 'Fixed packages like the $799 Shopify store, and written quotes for everything else, before work starts.' },
+  { t: 'Built to sell, not just to look good', d: 'Fast pages, clear product pages and easy checkouts: the details that turn visitors into customers.' },
+];
+const jsonld = graph(
+  { '@type': 'AboutPage', url: `${SITE}/about/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': `${SITE}/#organization` }, mainEntity: { '@id': `${SITE}/#founder` } },
+  breadcrumbs([['Home', '/'], ['About', '/about/']]),
+);
+---
+<Base title={title} description={description} path="/about/" jsonld={jsonld}>
+  <section class="gd-hero dark" data-theme="dark">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><span>About</span></nav>
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>About Codvilo</p>
+      <h1 class="display gd-title" data-split>A small studio <span class="tone">with a big standard.</span></h1>
+      <p class="gd-lede" data-fade>Codvilo is a design and development studio founded by Mohsin Manzoor. We design and build Shopify and WooCommerce stores, websites, brands and content for growing businesses, working remotely with clients worldwide.</p>
+    </div>
+  </section>
+
+  <section class="section light" data-theme="light">
+    <div class="wrap gd-layout ab-story">
+      <aside class="gd-toc">
+        <img class="ab-story__img" src="/about/mohsin-manzoor.webp" width="840" height="895" alt="Mohsin Manzoor, founder of Codvilo" loading="eager" />
+        <p class="mono" style="margin-top:14px">Mohsin Manzoor · Founder</p>
+      </aside>
+      <div class="gd-content">
+        <div class="gd-sec" style="padding-top:0">
+          <h2>Who we are</h2>
+          <p>Mohsin Manzoor is a UI/UX and product designer who has designed apps, dashboards, websites and online stores for startups, agencies and retail brands. He started Codvilo to give growing brands one partner for the whole journey online: the store, the website, the brand and the content that brings customers in.</p>
+          <p>Codvilo works with founders, fashion and lifestyle brands, and businesses moving from Instagram or WhatsApp selling to a proper online store. Most of our projects are Shopify stores, and we also build on WooCommerce, Webflow, Framer and custom code.</p>
+        </div>
+        <div class="gd-sec">
+          <h2>How we work</h2>
+          <ul class="gd-list">{values.map((v) => <li><b>{v.t}.</b> {v.d}</li>)}</ul>
+        </div>
+        <div class="gd-sec">
+          <h2>Where to see more</h2>
+          <p>Browse our <a class="ab-link" href="/work/">case studies</a>, the full portfolio on <a class="ab-link" href={BEHANCE} target="_blank" rel="noopener">Behance</a>, or our <a class="ab-link" href="/guides/">guides for brand owners</a>. To talk about a project, use the <a class="ab-link" href="/contact/">contact form</a> or email <a class="ab-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <AboutStudio />
+
+  <section class="section light" data-theme="light">
+    <div class="wrap">
+      <p class="tag" data-fade><i class="tag__dots"></i>All case studies</p>
+      <h2 class="display h2" data-split>Work we’re <span class="tone">proud of.</span></h2>
+      <div class="wlist__grid ab-work" data-grid>
+        {projects.map((p, i) => <ProjectCard project={p} wide={i % 4 === 0 || i % 4 === 3} level={3} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section light gd-more" data-theme="light">
+    <div class="wrap">
+      <p class="tag" data-fade><i class="tag__dots"></i>Guides</p>
+      <div class="gd-cards gd-cards--index">
+        {guides.map((g) => (
+          <a class="gd-card" href={`/guides/${g.slug}/`} data-fade>
+            <span class="mono">{g.eyebrow}</span>
+            <h3 class="display" style="margin-top:14px;font-size:23px;font-weight:450;letter-spacing:-0.035em;line-height:1.2">{g.title}</h3>
+            <span class="gd-card__go">Read guide <Fragment set:html={ARR} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta cta--mini dark" data-theme="dark">
+    <div class="wrap cta__inner">
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Next step</p>
+      <h2 class="display cta__title" data-split>Have a project in mind? <span class="tone">Let’s talk.</span></h2>
+      <div class="hero__cta" data-fade>
+        <a class="btn btn--primary btn--lg" href="/contact/">Start a project <Fragment set:html={ARR} /></a>
+        <a class="btn btn--secondary btn--lg" href="/free-store-audit/">Free store audit</a>
+      </div>
+    </div>
+  </section>
+  <style>
+    .ab-story__img { width: 100%; height: auto; border-radius: 18px; object-fit: cover; aspect-ratio: 4 / 4.3; object-position: 50% 15%; }
+    .ab-story .gd-content p { font-size: 17px; line-height: 1.7; color: #2b2a27; opacity: 1; }
+    .ab-link { font-size: inherit; color: var(--accent); border-bottom: 1px solid rgba(107, 92, 255, 0.35); }
+    .ab-work { margin-top: clamp(28px, 4vw, 48px); }
+    @media (max-width: 960px) { .ab-story .gd-toc { max-width: 320px; } }
+  </style>
+  <script>
+    import '../scripts/sub.js';
+    import { initAbout } from '../scripts/about.js';
+    initAbout({ reduced: matchMedia('(prefers-reduced-motion: reduce)').matches });
+  </script>
+</Base>

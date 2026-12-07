@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { guides } from '../../data/guides.js';
+import { graph, breadcrumbs, SITE } from '../../data/seo.js';
+import '../../styles/guides.css';
+
+const title = 'Ecommerce & Shopify Guides | Codvilo';
+const description = 'Practical guides for brand owners: what a Shopify store costs, Shopify vs WooCommerce, and how to fix a store that isn’t getting sales.';
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const jsonld = graph(
+  { '@type': 'CollectionPage', url: `${SITE}/guides/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` },
+    mainEntity: { '@type': 'ItemList', itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/guides/${g.slug}/`, name: g.title })) } },
+  breadcrumbs([['Home', '/'], ['Guides', '/guides/']]),
+);
+---
+<Base title={title} description={description} path="/guides/" jsonld={jsonld}>
+  <section class="gd-hero dark" data-theme="dark">
+    <div class="wrap">
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Guides</p>
+      <h1 class="display gd-title" data-split>Straight answers <span class="tone">for brand owners.</span></h1>
+      <p class="gd-lede" data-fade>Plain-language guides on Shopify, ecommerce and growing online, written by Mohsin Manzoor.</p>
+    </div>
+  </section>
+  <section class="section light" data-theme="light">
+    <div class="wrap gd-cards gd-cards--index">
+      {guides.map((g) => (
+        <a class="gd-card" href={`/guides/${g.slug}/`} data-fade>
+          <span class="mono">{g.eyebrow} · {g.readMins} min</span>
+          <h2 class="display">{g.title}</h2>
+          <p>{g.answer.split('. ')[0]}.</p>
+          <span class="gd-card__go">Read guide <Fragment set:html={ARR} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <script>
+    import '../../scripts/sub.js';
+  </script>
+</Base>
