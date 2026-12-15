@@ -332,4 +332,39 @@ services.push({
   ],
 });
 
+services.push({
+  slug: 'shopify-for-beauty-brands',
+  nav: 'Shopify for beauty',
+  short: 'Ecommerce solutions',
+  title: 'Shopify Stores for Beauty, Skincare & Cosmetics Brands',
+  seoTitle: 'Shopify Stores for Beauty & Skincare Brands | Codvilo',
+  description: 'Shopify stores for skincare, cosmetics and fragrance brands: clean premium design, ingredients and shades, bundles, reviews and repeat orders. By Codvilo.',
+  eyebrow: 'Shopify for beauty',
+  h1: 'Shopify stores for <span class="tone">beauty brands.</span>',
+  lede: 'Beauty shoppers read labels, compare shades and trust reviews. We build Shopify stores for skincare, cosmetics and fragrance brands that look clean and premium, explain every product clearly and make reordering easy.',
+  offer: true,
+  for: ['Skincare and cosmetics brands launching online', 'Fragrance, haircare and wellness brands', 'Beauty sellers moving from Instagram or WhatsApp to a store', 'Beauty stores whose site doesn’t feel premium'],
+  features: [
+    { t: 'Clean, premium design', d: 'Minimal layouts, generous imagery and typography that make products feel as good as they are.' },
+    { t: 'Ingredients & how to use', d: 'Product pages with key ingredients, skin types, how to use and full ingredient lists, organised so shoppers find answers fast.' },
+    { t: 'Shades & variants', d: 'Shade swatches, sizes and sets set up so customers pick the right one first time.' },
+    { t: 'Bundles & routines', d: 'Routine bundles, gift sets and “complete your routine” suggestions that raise order value.' },
+    { t: 'Reviews & trust', d: 'Photo reviews, before-and-after content (where honest and allowed), delivery details and clear return rules.' },
+    { t: 'Repeat purchases', d: 'Email sign-up, reorder reminders and a store ready for a subscription app when you need one.' },
+  ],
+  process: [
+    { t: 'Brief', d: 'Your products, customers and the beauty stores you love.' },
+    { t: 'Design', d: 'Homepage, collection and product page designs for your approval.' },
+    { t: 'Build', d: 'Products, shades, bundles, payments and shipping set up and tested.' },
+    { t: 'Launch', d: 'Go live with a handover video and 14 days of support.' },
+  ],
+  projects: ['rubai-kids-fashion-store'],
+  faq: [
+    { q: 'Is Shopify good for skincare and cosmetics brands?', a: 'Yes. Shopify handles shades, sizes and bundles well, has clean themes suited to beauty, connects to Instagram and Facebook, and supports subscription and review apps.' },
+    { q: 'How much does a Shopify store for a beauty brand cost?', a: 'Codvilo’s complete Shopify store is $799, including design, up to 25 products with variants, core pages, payments, shipping, essential apps and basic SEO. Your Shopify plan and any paid apps are separate.' },
+    { q: 'Can you add ingredient lists and how-to-use sections?', a: 'Yes. We structure product pages with key ingredients, skin types, how to use and full ingredient lists, using tabs or accordions so pages stay clean.' },
+    { q: 'Can you shoot product photos and reels for beauty products?', a: 'Yes. We plan and shoot product, texture and lifestyle content and edit reels through our photography and video service.' },
+  ],
+});
+
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));

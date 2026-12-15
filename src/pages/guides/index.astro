@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { guides } from '../../data/guides.js';
+import { guides, guideBySlug, guideCategories } from '../../data/guides.js';
 import { graph, breadcrumbs, SITE } from '../../data/seo.js';
 import '../../styles/guides.css';
 
-const title = 'Ecommerce & Shopify Guides | Codvilo';
-const description = 'Practical guides for brand owners: what a Shopify store costs, Shopify vs WooCommerce, and how to fix a store that isn’t getting sales.';
+const title = 'Shopify, Ecommerce & Marketing Guides | Codvilo';
+const description = 'Free, detailed guides for brand owners: Shopify costs and SEO, starting a clothing brand, selling on Instagram, product photography and website prices.';
 const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const featured = ['how-to-start-a-clothing-brand', 'shopify-seo-guide', 'shopify-store-cost'].map((s) => guideBySlug[s]);
+const groups = guideCategories.map((c) => ({ c, items: guides.filter((g) => g.category === c) }));
+const idOf = (c) => c.toLowerCase().replace(/[^a-z]+/g, '-');
 const jsonld = graph(
   { '@type': 'CollectionPage', url: `${SITE}/guides/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` },
     mainEntity: { '@type': 'ItemList', itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/guides/${g.slug}/`, name: g.title })) } },
@@ -16,21 +19,59 @@ const jsonld = graph(
 <Base title={title} description={description} path="/guides/" jsonld={jsonld}>
   <section class="gd-hero dark" data-theme="dark">
     <div class="wrap">
-      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Guides</p>
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Guides · {guides.length} articles</p>
       <h1 class="display gd-title" data-split>Straight answers <span class="tone">for brand owners.</span></h1>
-      <p class="gd-lede" data-fade>Plain-language guides on Shopify, ecommerce and growing online, written by Mohsin Manzoor.</p>
+      <p class="gd-lede" data-fade>Detailed, plain-language guides on Shopify, ecommerce, Instagram, photography and websites, written by Mohsin Manzoor from real client work.</p>
+      <nav class="gd-cats" aria-label="Guide topics" data-fade>
+        {groups.map((x) => <a class="btn btn--secondary" href={`#${idOf(x.c)}`}>{x.c}</a>)}
+      </nav>
     </div>
   </section>
   <section class="section light" data-theme="light">
-    <div class="wrap gd-cards gd-cards--index">
-      {guides.map((g) => (
-        <a class="gd-card" href={`/guides/${g.slug}/`} data-fade>
-          <span class="mono">{g.eyebrow} · {g.readMins} min</span>
-          <h2 class="display">{g.title}</h2>
-          <p>{g.answer.split('. ')[0]}.</p>
+    <div class="wrap">
+      <div class="gd-feat">
+        <a class="gd-card" href={`/guides/${featured[0].slug}/`} data-fade>
+          <span class="mono">Featured · {featured[0].eyebrow} · {featured[0].readMins} min</span>
+          <h2 class="display">{featured[0].title}</h2>
+          <p>{featured[0].description}</p>
           <span class="gd-card__go">Read guide <Fragment set:html={ARR} /></span>
         </a>
+        <div class="gd-feat__side">
+          {featured.slice(1).map((g) => (
+            <a class="gd-card" href={`/guides/${g.slug}/`} data-fade>
+              <span class="mono">{g.eyebrow} · {g.readMins} min</span>
+              <h2 class="display">{g.title}</h2>
+              <span class="gd-card__go">Read guide <Fragment set:html={ARR} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {groups.map((x) => (
+        <div class="gd-group" id={idOf(x.c)}>
+          <div class="gd-group__h"><h2>{x.c}</h2><span class="mono">{x.items.length} {x.items.length === 1 ? 'guide' : 'guides'}</span></div>
+          <div class="gd-cards gd-cards--index">
+            {x.items.map((g) => (
+              <a class="gd-card" href={`/guides/${g.slug}/`} data-fade>
+                <span class="mono">{g.eyebrow} · {g.readMins} min</span>
+                <h3 class="display" style="margin-top:14px;font-size:22px;font-weight:450;letter-spacing:-0.035em;line-height:1.2">{g.title}</h3>
+                <p>{g.description}</p>
+                <span class="gd-card__go">Read guide <Fragment set:html={ARR} /></span>
+              </a>
+            ))}
+          </div>
+        </div>
       ))}
+    </div>
+  </section>
+  <section class="cta cta--mini dark" data-theme="dark">
+    <div class="wrap cta__inner">
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Need a hand?</p>
+      <h2 class="display cta__title" data-split>Rather have it done for you? <span class="tone">Let’s talk.</span></h2>
+      <div class="hero__cta" data-fade>
+        <a class="btn btn--primary btn--lg" href="/contact/">Start a project <Fragment set:html={ARR} /></a>
+        <a class="btn btn--secondary btn--lg" href="/free-store-audit/">Free store audit</a>
+      </div>
     </div>
   </section>
   <script>

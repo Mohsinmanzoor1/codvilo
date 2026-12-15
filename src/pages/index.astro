@@ -8,6 +8,9 @@ import AboutStudio from '../components/AboutStudio.astro';
 import ProcessArt from '../components/ProcessArt.astro';
 import { testimonials } from '../data/content.js';
 import { projects } from '../data/projects.js';
+import { guideBySlug } from '../data/guides.js';
+import '../styles/guides.css';
+const homeGuides = ['how-to-start-a-clothing-brand', 'shopify-store-cost', 'how-to-sell-on-instagram'].map((s) => guideBySlug[s]);
 const featured = projects.filter((p) => p.featured).slice(0, 6);
 import {
   siShopify, siWoocommerce, siWordpress, siWebflow, siStripe, siMeta, siInstagram,
@@ -190,6 +193,28 @@ const description =
       <AboutStudio />
 
       <!-- FAQ -->
+      <section class="section light gd-home" id="guides" data-theme="light">
+        <div class="wrap">
+          <div class="gd-group__h">
+            <div>
+              <p class="tag" data-fade><i class="tag__dots"></i>Free guides</p>
+              <h2 class="display h2" data-split>Learn before <span class="tone">you spend.</span></h2>
+            </div>
+            <a class="btn btn--secondary" href="/guides/" data-fade>All guides <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+          </div>
+          <div class="gd-cards gd-cards--index">
+            {homeGuides.map((g) => (
+              <a class="gd-card" href={`/guides/${g.slug}/`} data-fade>
+                <span class="mono">{g.eyebrow} · {g.readMins} min</span>
+                <h3 class="display" style="margin-top:14px;font-size:22px;font-weight:450;letter-spacing:-0.035em;line-height:1.2">{g.title}</h3>
+                <p>{g.description}</p>
+                <span class="gd-card__go">Read guide <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section class="faq section light" id="faq" data-theme="light">
         <div class="wrap faq__grid">
           <div class="faq__head">

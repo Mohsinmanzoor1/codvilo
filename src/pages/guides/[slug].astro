@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { guides } from '../../data/guides.js';
+import { guides, guideBySlug } from '../../data/guides.js';
+import { serviceBySlug } from '../../data/services.js';
 import { graph, breadcrumbs, SITE } from '../../data/seo.js';
 import '../../styles/guides.css';
 
@@ -11,34 +12,37 @@ const { g } = Astro.props;
 const url = `${SITE}/guides/${g.slug}/`;
 const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
 const nice = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const labelFor = (href) => ({
-  '/services/shopify-development/': 'Shopify store design & development',
-  '/services/woocommerce-development/': 'WooCommerce development',
-  '/services/woocommerce-to-shopify-migration/': 'WooCommerce to Shopify migration',
-  '/services/photography-video/': 'Product photography & reels',
-  '/free-store-audit/': 'Free store audit',
-  '/guides/shopify-vs-woocommerce/': 'Guide: Shopify vs WooCommerce',
-  '/guides/shopify-store-cost/': 'Guide: How much a Shopify store costs',
-  '/guides/shopify-store-not-getting-sales/': 'Guide: Store not getting sales?',
-}[href] || href);
-const others = guides.filter((x) => x.slug !== g.slug);
+const labelFor = (href) => {
+  const m = href.match(/^\/(guides|services)\/([^/]+)\/$/);
+  if (m?.[1] === 'guides' && guideBySlug[m[2]]) return `Guide: ${guideBySlug[m[2]].title}`;
+  if (m?.[1] === 'services' && serviceBySlug[m[2]]) return serviceBySlug[m[2]].title;
+  return { '/free-store-audit/': 'Free store audit', '/work/': 'Our work & case studies', '/contact/': 'Contact us' }[href] || href;
+};
+// Other guides: same category first, then the rest.
+const others = [...guides.filter((x) => x.slug !== g.slug && x.category === g.category), ...guides.filter((x) => x.slug !== g.slug && x.category !== g.category)].slice(0, 4);
+const midAt = g.sections.length >= 6 ? Math.floor(g.sections.length / 2) : -1;
+const strip = (t) => t.replace(/<[^>]+>/g, '');
+const howTo = g.sections.find((s) => s.steps && s.steps.length >= 3);
 const jsonld = graph(
   {
     '@type': 'Article', '@id': `${url}#article`, url, headline: g.title, description: g.description, abstract: g.answer,
-    datePublished: g.published, dateModified: g.updated, inLanguage: 'en', image: `${SITE}/og.jpg`,
+    datePublished: g.published, dateModified: g.updated, inLanguage: 'en', image: `${SITE}/og.jpg`, wordCount: g.words,
+    articleSection: g.category, timeRequired: `PT${g.readMins}M`,
     author: { '@id': `${SITE}/#founder` }, publisher: { '@id': `${SITE}/#organization` }, isPartOf: { '@id': `${SITE}/#website` },
     mainEntityOfPage: url,
     ...(g.sources.length ? { citation: g.sources.map((s) => s.url) } : {}),
   },
   { '@type': 'FAQPage', mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ...(howTo ? [{ '@type': 'HowTo', name: howTo.h, step: howTo.steps.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: strip(t) })) }] : []),
   breadcrumbs([['Home', '/'], ['Guides', '/guides/'], [g.title, `/guides/${g.slug}/`]]),
 );
 ---
 <Base title={g.seoTitle} description={g.description} path={`/guides/${g.slug}/`} ogType="article" jsonld={jsonld}>
+  <div class="gd-progress" aria-hidden="true"><i data-gd-progress></i></div>
   <article class="guide">
     <header class="gd-hero dark" data-theme="dark">
       <div class="wrap gd-narrow">
-        <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a></nav>
+        <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>{g.category}</span></nav>
         <p class="tag tag--dark" data-fade><i class="tag__dots"></i>{g.eyebrow}</p>
         <h1 class="display gd-title" data-split>{g.title}</h1>
         <p class="gd-meta mono" data-fade>By <a href="/about/">Mohsin Manzoor</a> · Updated <time datetime={g.updated}>{nice(g.updated)}</time> · {g.readMins} min read</p>
@@ -49,7 +53,8 @@ const jsonld = graph(
       <div class="wrap gd-layout">
         <aside class="gd-toc" aria-label="On this page">
           <p class="mono">On this page</p>
-          <ol>{g.sections.map((s, i) => <li><a href={`#s${i + 1}`}>{s.h}</a></li>)}<li><a href="#faq">FAQ</a></li></ol>
+          <ol>{g.sections.map((s, i) => <li><a href={`#s${i + 1}`} data-toc={`s${i + 1}`}>{s.h}</a></li>)}<li><a href="#faq" data-toc="faq">FAQ</a></li></ol>
+          <a class="gd-toc__cta" href={g.cta.href}>{g.cta.text} <Fragment set:html={ARR} /></a>
         </aside>
 
         <div class="gd-content">
@@ -59,28 +64,51 @@ const jsonld = graph(
           </div>
 
           {g.sections.map((s, i) => (
-            <section id={`s${i + 1}`} class="gd-sec">
-              <h2>{s.h}</h2>
-              {(s.p || []).map((t) => <p>{t}</p>)}
-              {s.list && <ul class="gd-list">{s.list.map((t) => <li set:html={t} />)}</ul>}
-              {s.table && (
-                <div class="gd-table" role="region" aria-label={s.h} tabindex="0">
-                  <table>
-                    <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-                    <tbody>{s.table.rows.map((r) => <tr>{r.map((c, j) => (j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
-                  </table>
-                </div>
+            <Fragment>
+              <section id={`s${i + 1}`} class="gd-sec" data-sec>
+                <h2>{s.h}</h2>
+                {(s.p || []).map((t) => <p set:html={t} />)}
+                {s.steps && <ol class="gd-steps">{s.steps.map((t) => <li set:html={t} />)}</ol>}
+                {s.list && <ul class="gd-list">{s.list.map((t) => <li set:html={t} />)}</ul>}
+                {s.table && (
+                  <div class="gd-table" role="region" aria-label={s.h} tabindex="0">
+                    <table>
+                      <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                      <tbody>{s.table.rows.map((r) => <tr>{r.map((c, j) => (j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+                    </table>
+                  </div>
+                )}
+                {(s.sub || []).map((x) => (
+                  <div class="gd-sub">
+                    <h3>{x.h}</h3>
+                    {(x.p || []).map((t) => <p set:html={t} />)}
+                    {x.list && <ul class="gd-list">{x.list.map((t) => <li set:html={t} />)}</ul>}
+                  </div>
+                ))}
+                {s.tip && <p class="gd-tip"><b>Tip</b><span set:html={s.tip} /></p>}
+              </section>
+              {i === midAt - 1 && (
+                <aside class="gd-inline" data-fade>
+                  <div>
+                    <p class="mono">Codvilo</p>
+                    <p class="gd-inline__t">{g.cta.text}</p>
+                  </div>
+                  <a class="btn btn--primary" href={g.cta.href}>Find out more <Fragment set:html={ARR} /></a>
+                </aside>
               )}
-            </section>
+            </Fragment>
           ))}
 
           <aside class="gd-cta dark" data-fade>
             <p class="tag tag--dark"><i class="tag__dots"></i>Codvilo</p>
             <p class="display">{g.cta.text}</p>
-            <a class="btn btn--primary btn--lg" href={g.cta.href}>Find out more <Fragment set:html={ARR} /></a>
+            <div class="gd-cta__btns">
+              <a class="btn btn--primary btn--lg" href={g.cta.href}>Find out more <Fragment set:html={ARR} /></a>
+              <a class="btn btn--secondary btn--lg" href="/contact/">Talk to Mohsin</a>
+            </div>
           </aside>
 
-          <section id="faq" class="gd-sec">
+          <section id="faq" class="gd-sec" data-sec>
             <h2>Frequently asked questions</h2>
             <div class="faq__list">
               {g.faq.map((f, i) => (
@@ -93,7 +121,7 @@ const jsonld = graph(
           </section>
 
           {g.sources.length > 0 && (
-            <p class="gd-sources">Sources: {g.sources.map((s, i) => <Fragment>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></Fragment>)}. Prices checked {nice(g.updated)}.</p>
+            <p class="gd-sources">Sources: {g.sources.map((s, i) => <Fragment>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></Fragment>)}. Checked {nice(g.updated)}.</p>
           )}
 
           <div class="gd-author" data-fade>
@@ -102,6 +130,14 @@ const jsonld = graph(
               <p><b>Mohsin Manzoor</b>, founder of Codvilo</p>
               <p>UI/UX and product designer who builds Shopify and WooCommerce stores, websites and brands for clients worldwide. <a href="/about/">About Codvilo</a></p>
             </div>
+          </div>
+
+          <div class="gd-share">
+            <span class="mono">Share this guide</span>
+            <a href={`https://wa.me/?text=${encodeURIComponent(`${g.title} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">LinkedIn</a>
+            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener">Facebook</a>
+            <button type="button" data-copy={url}>Copy link</button>
           </div>
 
           <nav class="gd-related" aria-label="Related">
@@ -114,11 +150,11 @@ const jsonld = graph(
 
     <section class="section light gd-more" data-theme="light">
       <div class="wrap">
-        <p class="tag" data-fade><i class="tag__dots"></i>More guides</p>
+        <p class="tag" data-fade><i class="tag__dots"></i>Keep reading</p>
         <div class="gd-cards">
           {others.map((o) => (
             <a class="gd-card" href={`/guides/${o.slug}/`} data-fade>
-              <span class="mono">{o.eyebrow}</span>
+              <span class="mono">{o.eyebrow} · {o.readMins} min</span>
               <h2 class="display">{o.title}</h2>
               <span class="gd-card__go">Read guide <Fragment set:html={ARR} /></span>
             </a>
@@ -129,5 +165,6 @@ const jsonld = graph(
   </article>
   <script>
     import '../../scripts/sub.js';
+    import '../../scripts/guide.js';
   </script>
 </Base>
