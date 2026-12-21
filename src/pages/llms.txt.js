@@ -24,7 +24,7 @@ ${services.map((s) => `- [${s.title}](${SITE}/services/${s.slug}/): ${s.descript
 ## Pricing
 
 - Complete Shopify store: ${usd(O.regularPrice)} (one-time).${dealActive() ? ` ${O.deal.label}: ${usd(O.deal.price)} until ${O.deal.endsAt.slice(0, 10)}.` : ''} Includes custom design on a premium theme, up to 25 products, core and policy pages, payments, shipping and taxes, essential apps, basic SEO, analytics, a handover video and 14 days of support. Delivery in ${O.delivery}. Shopify plan and paid theme or app fees are separate.
-- Other services are quoted per project after a short call.
+- Other services are quoted per project after a short call. Full pricing: ${SITE}/pricing/
 
 ## How a project works
 

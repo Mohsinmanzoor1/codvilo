@@ -23,7 +23,7 @@ const p = home ? '' : '/';
 const nav = [
   { label: 'Work', href: home ? '#work' : '/work/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Process', href: `${p}#process` },
+  { label: 'Pricing', href: '/pricing/' },
   { label: 'About', href: '/about/' },
   { label: 'Guides', href: '/guides/' },
 ];
@@ -107,6 +107,7 @@ const url = `https://codvilo.com${path}`;
         <div class="footer__col">
           <p class="mono">Index</p>
           {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a href={`${p}#process`}>Process</a>
         </div>
         <div class="footer__col">
           <p class="mono">Services</p>

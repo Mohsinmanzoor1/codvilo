@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import OfferCard from '../components/OfferCard.astro';
+import { SHOPIFY_OFFER as O } from '../data/services.js';
+import { graph, breadcrumbs, SITE } from '../data/seo.js';
+import '../styles/services.css';
+import '../styles/guides.css';
+
+const title = 'Pricing: Shopify Stores, Websites & Marketing | Codvilo';
+const description = `Codvilo pricing: a complete Shopify store for $${O.regularPrice}, plus clear, fixed quotes for websites, branding, social media, ads and photography.`;
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const rows = [
+  { s: 'Complete Shopify store', how: `Fixed price: $${O.regularPrice}`, drives: 'Included: design, up to 25 products, pages, payments, shipping, apps, SEO, handover', href: '/services/shopify-development/' },
+  { s: 'Larger or custom Shopify stores', how: 'Fixed quote', drives: 'Number of products, custom sections, integrations, migrations', href: '/services/shopify-development/' },
+  { s: 'WooCommerce to Shopify migration', how: 'Fixed quote', drives: 'Catalogue size, customers and orders to move, redirects, redesign', href: '/services/woocommerce-to-shopify-migration/' },
+  { s: 'WooCommerce stores', how: 'Fixed quote', drives: 'Products, custom features, hosting setup', href: '/services/woocommerce-development/' },
+  { s: 'Website design & development', how: 'Fixed quote', drives: 'Number of pages, custom design, animations, CMS and integrations', href: '/services/website-design/' },
+  { s: 'Brand identity', how: 'Fixed quote', drives: 'Strategy depth, logo suite, guidelines, packaging and templates', href: '/services/branding/' },
+  { s: 'Social media management', how: 'Monthly retainer', drives: 'Platforms, posts and reels per month, community management', href: '/services/social-media-management/' },
+  { s: 'Paid advertising', how: 'Monthly management fee (ad spend separate)', drives: 'Platforms, campaigns, creative volume', href: '/services/paid-ads/' },
+  { s: 'Photography, video & reels', how: 'Per shoot or per package', drives: 'Products, looks, models, locations, number of reels', href: '/services/photography-video/' },
+];
+const faq = [
+  { q: 'How much does Codvilo charge for a Shopify store?', a: `A complete Shopify store is a fixed $${O.regularPrice}. It includes custom design on a premium theme, up to 25 products, core and policy pages, payments, shipping and tax setup, essential apps, basic SEO, analytics and a handover video with 14 days of support. Your Shopify plan and paid app or theme fees are separate.` },
+  { q: 'Why don’t you list fixed prices for every service?', a: 'Websites, branding, social media and ads vary a lot in scope. After a short call we send a written, fixed quote, so you know the exact price and what is included before any work starts.' },
+  { q: 'How do payments work?', a: 'Payment terms are agreed up front and written in your quote, so you know exactly when each payment is due before the project starts.' },
+  { q: 'Are there hidden costs?', a: 'No. Your quote lists everything included. Third-party costs such as your Shopify plan, domain, paid apps, ad spend or stock photos are always listed separately so nothing is a surprise.' },
+  { q: 'Do you offer a free consultation?', a: 'Yes. Tell us about your project through the contact form, or send your store link for a free store audit.' },
+];
+const jsonld = graph(
+  { '@type': 'WebPage', url: `${SITE}/pricing/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#organization` },
+    mainEntity: { '@type': 'Offer', name: O.name, price: O.regularPrice, priceCurrency: O.currency, url: `${SITE}/pricing/#shopify`, seller: { '@id': `${SITE}/#organization` } } },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  breadcrumbs([['Home', '/'], ['Pricing', '/pricing/']]),
+);
+---
+<Base title={title} description={description} path="/pricing/" jsonld={jsonld}>
+  <section class="gd-hero dark" data-theme="dark">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><span>Pricing</span></nav>
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Pricing</p>
+      <h1 class="display gd-title" data-split>Clear prices. <span class="tone">No surprises.</span></h1>
+      <p class="gd-lede" data-fade>A fixed price for a complete Shopify store, and a written, fixed quote for everything else before any work starts.</p>
+    </div>
+  </section>
+
+  <section class="section dark svc-pricing" id="shopify" data-theme="dark">
+    <div class="wrap svc-pricing__grid">
+      <div>
+        <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Most popular</p>
+        <h2 class="display h2" data-split>A complete Shopify store, <span class="tone">one price.</span></h2>
+        <p class="svc-pricing__lede" data-fade>Everything you need to start selling, designed and built for you in {O.delivery}. You own the store and every file.</p>
+        <a class="svc-pricing__link" href="/guides/shopify-store-cost/" data-fade>What else does a Shopify store cost? Read the guide →</a>
+      </div>
+      <div data-fade><OfferCard /></div>
+    </div>
+  </section>
+
+  <section class="section light" data-theme="light">
+    <div class="wrap">
+      <p class="tag" data-fade><i class="tag__dots"></i>All services</p>
+      <h2 class="display h2" data-split>How we price <span class="tone">everything else.</span></h2>
+      <div class="gd-table" role="region" aria-label="Service pricing" tabindex="0" style="margin-top:clamp(28px,4vw,48px)">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Pricing</th><th scope="col">What shapes the price</th><th scope="col"><span class="sr-only">Link</span></th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><th scope="row">{r.s}</th><td>{r.how}</td><td>{r.drives}</td><td><a class="pr-link" href={r.href}>Details <Fragment set:html={ARR} /></a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ol class="gd-steps pr-steps" data-fade>
+        <li><b>Tell us what you need</b> through the <a href="/contact/">contact form</a>, or send your store link for a <a href="/free-store-audit/">free audit</a>.</li>
+        <li><b>Short call</b> to understand your goals, content and timeline.</li>
+        <li><b>Written fixed quote</b> with the scope, timeline and payment terms.</li>
+        <li><b>We start</b> once you approve. No surprises along the way.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq section light" data-theme="light">
+    <div class="wrap faq__grid">
+      <div class="faq__head">
+        <p class="tag" data-fade><i class="tag__dots"></i>FAQ</p>
+        <h2 class="display h2" data-split>Pricing <span class="tone">questions.</span></h2>
+      </div>
+      <div class="faq__list" data-fade>
+        {faq.map((f, i) => (
+          <details class="faq__item" open={i === 0}>
+            <summary><h3>{f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta cta--mini dark" data-theme="dark">
+    <div class="wrap cta__inner">
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Next step</p>
+      <h2 class="display cta__title" data-split>Get a clear, <span class="tone">fixed quote.</span></h2>
+      <div class="hero__cta" data-fade>
+        <a class="btn btn--primary btn--lg" href="/contact/">Start a project <Fragment set:html={ARR} /></a>
+        <a class="btn btn--secondary btn--lg" href="/free-store-audit/">Free store audit</a>
+      </div>
+    </div>
+  </section>
+  <style>
+    .pr-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); white-space: nowrap; }
+    .pr-link .arr { width: 12px; height: 12px; }
+    .pr-steps { margin-top: clamp(32px, 4vw, 48px); max-width: 760px; font-size: 16.5px; line-height: 1.6; }
+    .pr-steps a { color: var(--accent); border-bottom: 1px solid rgba(107, 92, 255, 0.3); }
+    .pr-steps b { color: var(--black); }
+    .gd-table { position: relative; }
+    .sr-only { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>
+  <script>
+    import '../scripts/sub.js';
+  </script>
+</Base>

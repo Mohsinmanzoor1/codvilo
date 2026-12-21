@@ -1,5 +1,6 @@
 // Guides: answer-first articles that bring buyers to the site from Google and AI assistants.
 import { moreGuides } from './guides-more.js';
+import { guides3 } from './guides-3.js';
 
 // Section shape: { h, p?, list?, steps?, table?: { head, rows }, sub?: [{ h, p?, list? }], tip? }.
 // Keep facts current: the Shopify plan prices below were checked against shopify.com/pricing in December 2026.
@@ -403,7 +404,7 @@ export const guides = [
   },
 ];
 
-guides.push(...moreGuides);
+guides.push(...moreGuides, ...guides3);
 
 // Reading time from the real word count (about 220 words a minute).
 const textOf = (g) => [g.answer, ...g.sections.flatMap((s) => [s.h, ...(s.p || []), ...(s.list || []), ...(s.steps || []), s.tip || '', ...(s.sub || []).flatMap((x) => [x.h, ...(x.p || []), ...(x.list || [])]), ...(s.table ? s.table.rows.flat() : [])]), ...g.faq.flatMap((f) => [f.q, f.a])].join(' ').replace(/<[^>]+>/g, ' ');

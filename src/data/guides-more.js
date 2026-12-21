@@ -12,7 +12,7 @@ export const moreGuides = [
     seoTitle: 'How to Start a Clothing Brand Online (2026 Guide) | Codvilo',
     description: 'How to start a clothing brand online, step by step: niche, brand name, production, pricing, product photos, your Shopify store, launch plan and first 90 days.',
     eyebrow: 'Guide · Fashion',
-    published: U, updated: U,
+    published: U, updated: '2026-12-21',
     answer: 'To start a clothing brand online: pick a clear niche and customer, create a brand name and identity, choose a production model (print-on-demand, private label or cut-and-sew), price for profit, shoot strong product photos, build a Shopify store with size guides and clear policies, then launch with a planned drop on Instagram and keep growing with email, reels and reviews.',
     sections: [
       {
@@ -185,7 +185,7 @@ export const moreGuides = [
     seoTitle: 'Shopify SEO Guide 2026: Rank Your Store on Google | Codvilo',
     description: 'Complete Shopify SEO guide: keyword research, titles and meta descriptions, product and collection pages, images, speed, redirects and a full SEO checklist.',
     eyebrow: 'Guide · SEO',
-    published: U, updated: U,
+    published: U, updated: '2026-12-21',
     answer: 'To improve Shopify SEO: target one main keyword per collection and product page, write unique titles and meta descriptions, add helpful product and collection descriptions, use descriptive image alt text, keep the store fast by limiting apps and compressing images, redirect old URLs, connect Google Search Console and submit your sitemap, then publish helpful content your customers search for.',
     sections: [
       {
@@ -353,7 +353,7 @@ export const moreGuides = [
     seoTitle: 'How to Sell on Instagram (2026): Complete Guide | Codvilo',
     description: 'How to sell on Instagram: set up your business profile, connect your Shopify shop, plan content that sells, and use reels, DMs, creators and ads.',
     eyebrow: 'Guide · Social media',
-    published: U, updated: U,
+    published: U, updated: '2026-12-21',
     answer: 'To sell on Instagram: switch to a professional account, optimise your profile with a clear bio and store link, connect your product catalogue through Shopify’s Facebook & Instagram app where shopping features are available, post reels and carousels that show your products in use, answer DMs quickly, work with creators in your niche, and run small Meta ads to the people most likely to buy.',
     sections: [
       {
@@ -456,6 +456,30 @@ export const moreGuides = [
           'Each month, make more of what worked and drop what didn’t.',
         ],
       },
+      {
+        h: 'Common Instagram selling mistakes',
+        list: [
+          '<b>Only posting products:</b> people follow for value and personality, not a catalogue.',
+          '<b>No clear way to buy:</b> make the link, price and ordering steps obvious.',
+          '<b>Slow replies:</b> a DM answered tomorrow is often a lost sale.',
+          '<b>Inconsistent posting:</b> a burst of posts then silence loses momentum.',
+          '<b>Buying followers:</b> fake followers don’t buy and hurt your reach.',
+          '<b>Ignoring insights:</b> learn from what gets saved, shared and clicked.',
+        ],
+      },
+      {
+        h: 'A 30-day plan to start selling on Instagram',
+        table: {
+          head: ['Week', 'Focus'],
+          rows: [
+            ['Week 1', 'Set up the professional account, optimise the bio and highlights, connect the shop and Meta Pixel.'],
+            ['Week 2', 'Post 3–5 reels and carousels using content pillars; stories daily.'],
+            ['Week 3', 'Send products to creators; share customer photos and reviews.'],
+            ['Week 4', 'Promote the best reel as an ad; retarget profile visitors; review insights.'],
+          ],
+        },
+        tip: 'Need content ideas? Use <a href="/guides/instagram-content-ideas-for-clothing-brands/">60 Instagram content ideas for clothing brands</a>.',
+      },
     ],
     faq: [
       { q: 'Can you sell directly on Instagram?', a: 'Where Meta’s shopping features are available for your account and country, you can tag products so shoppers can tap through to buy. Availability changes, so most brands also link to their own store from their bio, stories and DMs.' },
@@ -476,7 +500,7 @@ export const moreGuides = [
     seoTitle: 'How Much Does a Website Cost in 2026? Price Guide | Codvilo',
     description: 'How much a website costs in 2026: prices by website type, DIY vs freelancer vs agency, domain, hosting, maintenance and hidden costs, explained simply.',
     eyebrow: 'Guide · Websites',
-    published: U, updated: U,
+    published: U, updated: '2026-12-21',
     answer: 'A simple website can cost almost nothing if you build it yourself on a website builder, while a professionally designed small business website typically costs from several hundred to a few thousand dollars. Online stores and custom web apps cost more. Ongoing costs (domain, hosting, builder plans and maintenance) usually add $15–$100+ a month.',
     sections: [
       {
@@ -566,6 +590,43 @@ export const moreGuides = [
           'Our <a href="/services/shopify-development/">complete Shopify store</a> is a fixed $799. <a href="/services/website-design/">Website design and development</a> projects are quoted after a short call, with a fixed price and scope in writing before work starts.',
         ],
       },
+      {
+        h: 'Website cost by platform',
+        table: {
+          head: ['Platform', 'Monthly running cost', 'Good for'],
+          rows: [
+            ['Shopify', 'From $29–$39/month plus apps', 'Online stores of every size'],
+            ['WordPress / WooCommerce', 'Hosting + plugins; varies widely', 'Content-heavy sites and custom builds'],
+            ['Wix / Squarespace', 'Monthly plan; varies by country', 'Simple business sites and portfolios'],
+            ['Webflow / Framer', 'Monthly site plan', 'Premium marketing sites with animation'],
+            ['Custom code (e.g. Astro, Next.js)', 'Low hosting cost; developer time for changes', 'Fast, fully custom sites'],
+          ],
+        },
+        p: ['Platform prices change and vary by country, so check each platform’s pricing page before you decide. For stores, compare <a href="/guides/shopify-vs-woocommerce/">Shopify vs WooCommerce</a> and <a href="/guides/shopify-vs-wix/">Shopify vs Wix</a>.'],
+      },
+      {
+        h: 'What a professional website project includes',
+        steps: [
+          '<b>Discovery:</b> goals, audience, competitors and the pages you need.',
+          '<b>Sitemap and wireframes:</b> the structure of each page before any styling.',
+          '<b>Visual design:</b> desktop and mobile designs in your brand style.',
+          '<b>Development:</b> building the site, forms, integrations and content.',
+          '<b>SEO and speed:</b> titles, descriptions, structure, image optimisation and analytics.',
+          '<b>Testing and launch:</b> checks on real devices, domain connection and go-live.',
+          '<b>Handover and support:</b> training and a support period after launch.',
+        ],
+      },
+      {
+        h: 'How to judge a website quote',
+        list: [
+          'Does it list every page and feature, or just say “website”?',
+          'Is the design custom, or a template with your logo added?',
+          'Is mobile design included and tested?',
+          'Are SEO basics, analytics and speed optimisation included?',
+          'What are the payment terms and timeline?',
+          'Can you see real examples of their work? Browse <a href="/work/">our case studies</a> to see what to look for.',
+        ],
+      },
     ],
     faq: [
       { q: 'How much does a small business website cost?', a: 'A professionally designed small business website of 5–10 pages typically costs between $1,000 and $5,000, depending on design, features and content. DIY website builders cost less but take your time.' },
@@ -586,7 +647,7 @@ export const moreGuides = [
     seoTitle: 'Ecommerce Product Photography Guide (Phone Tips) | Codvilo',
     description: 'Ecommerce product photography: the shots every product needs, a simple phone set-up, lighting, styling, editing, image sizes and when to hire a pro.',
     eyebrow: 'Guide · Photography',
-    published: U, updated: U,
+    published: U, updated: '2026-12-21',
     answer: 'Great ecommerce product photos need soft, even light (a big window or two softboxes), a clean background, a tripod, consistent angles and framing, and light editing for true colour. Shoot a main image, front, back, detail, scale and lifestyle or on-model shots for every product, keep the same ratio across your store, compress the files and add descriptive alt text.',
     sections: [
       {
@@ -676,6 +737,57 @@ export const moreGuides = [
         },
         p: ['Many brands do both: DIY for everyday product shots and a professional shoot for each new collection and its reels. See our <a href="/services/photography-video/">photography, video and reel editing service</a>.'],
       },
+      {
+        h: 'Product photography for clothing',
+        sub: [
+          {
+            h: 'On-model',
+            p: ['The best way to show fit and movement. Use models who match your customer, list the model’s height and size, and shoot front, back, side and a walking or movement shot.'],
+          },
+          {
+            h: 'Flat lay',
+            p: ['Lay garments flat on a clean background and shoot from directly above. Smooth wrinkles, fold sleeves neatly and add accessories to style a full outfit.'],
+          },
+          {
+            h: 'Ghost mannequin',
+            p: ['Shoot the garment on a mannequin, then remove the mannequin in editing so the piece appears to be worn by an invisible body. It shows shape without a model.'],
+          },
+        ],
+      },
+      {
+        h: 'Product photography for beauty and small products',
+        list: [
+          'Shoot on a clean background with soft light to avoid harsh reflections on glass and metal.',
+          'Show textures: a swatch of cream, a drop of serum, a smear of lipstick.',
+          'Show scale with a hand holding the product.',
+          'Photograph packaging front, back (ingredients) and open.',
+          'Use props that match your brand, but keep the product the hero.',
+        ],
+      },
+      {
+        h: 'Your product shoot shot list',
+        table: {
+          head: ['Shot', 'Clothing', 'Beauty / small products'],
+          rows: [
+            ['Main image', 'Front on model or flat lay', 'Front of product, clean background'],
+            ['Angles', 'Back and side', 'Back (label) and side'],
+            ['Detail', 'Fabric, stitching, buttons', 'Texture, cap, applicator'],
+            ['Scale', 'Model height and size noted', 'In hand'],
+            ['Lifestyle', 'Styled outfit in a setting', 'On a vanity, in a bag, in use'],
+            ['Video', 'Walking, turning, fabric movement', 'Application, texture, unboxing'],
+          ],
+        },
+      },
+      {
+        h: 'Turn your shoot into reels',
+        list: [
+          'Film short vertical clips during every photoshoot: movement, details and behind the scenes.',
+          'Start each reel with the most striking shot in the first second.',
+          'Keep it short and add on-screen text and captions.',
+          'Use the same clips across Instagram, TikTok, ads and product pages.',
+        ],
+        tip: 'Need ideas? See <a href="/guides/instagram-content-ideas-for-clothing-brands/">60 Instagram content ideas for clothing brands</a>.',
+      },
     ],
     faq: [
       { q: 'Can I take product photos with my phone?', a: 'Yes. With soft window light, a white background, a tripod and consistent angles, a modern phone can take professional-looking product photos.' },
@@ -696,7 +808,7 @@ export const moreGuides = [
     seoTitle: 'Shopify Launch Checklist: 70+ Things to Check | Codvilo',
     description: 'The complete Shopify launch checklist: settings, products, policies, payments, shipping, checkout, SEO, analytics, speed and marketing, before and after launch.',
     eyebrow: 'Guide · Ecommerce',
-    published: U, updated: U,
+    published: U, updated: '2026-12-21',
     answer: 'Before launching a Shopify store, check your store settings and domain, product details and photos, legal and policy pages, payments, shipping and taxes, a full test order, SEO titles and descriptions, analytics and the Meta Pixel, speed and mobile layout, and email notifications. Then remove the password page and announce your launch.',
     sections: [
       {
@@ -836,6 +948,29 @@ export const moreGuides = [
           'Plan your next drop or collection.',
         ],
         tip: 'Not getting sales yet? Read <a href="/guides/shopify-store-not-getting-sales/">why your Shopify store isn’t getting sales</a>, or <a href="/free-store-audit/">get a free store audit</a>.',
+      },
+      {
+        h: 'Common launch mistakes to avoid',
+        list: [
+          '<b>Launching without a test order:</b> always buy something yourself first.',
+          '<b>Placeholder text left in the theme:</b> “Lorem ipsum” and demo images hurt trust.',
+          '<b>Missing policies:</b> no returns or shipping policy makes shoppers hesitate.',
+          '<b>Too many apps:</b> they slow the store and add monthly costs.',
+          '<b>No tracking:</b> without analytics and the Meta Pixel, you can’t learn what works.',
+          '<b>Launching quietly:</b> a store with no announcement gets no visitors.',
+        ],
+      },
+      {
+        h: 'Your launch marketing plan',
+        steps: [
+          'Build a waitlist or early-access list before launch.',
+          'Tease the launch on Instagram and TikTok for 2–4 weeks.',
+          'Send products to a few creators in your niche.',
+          'Announce the launch by email, WhatsApp and social on the day.',
+          'Run small ads to your best content and retarget visitors.',
+          'Share customer reviews and photos in the weeks after launch.',
+        ],
+        p: ['More detail in <a href="/guides/how-to-sell-on-instagram/">how to sell on Instagram</a> and <a href="/guides/email-marketing-for-shopify/">email marketing for Shopify</a>.'],
       },
     ],
     faq: [

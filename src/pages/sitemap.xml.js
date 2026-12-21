@@ -16,6 +16,7 @@ export function GET() {
     ...services.map((s) => ({ loc: `/services/${s.slug}/`, priority: s.offer ? '0.9' : '0.8', freq: 'weekly' })),
     { loc: '/free-store-audit/', priority: '0.8', freq: 'monthly' },
     { loc: '/about/', priority: '0.7', freq: 'monthly' },
+    { loc: '/pricing/', priority: '0.8', freq: 'monthly' },
     { loc: '/guides/', priority: '0.7', freq: 'weekly' },
     ...guides.map((g) => ({ loc: `/guides/${g.slug}/`, priority: '0.7', freq: 'monthly' })),
     ...(shootsWithWork().length ? [{ loc: '/work/shoots/', priority: '0.8', freq: 'monthly' }] : []),
