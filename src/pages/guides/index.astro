@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { guides, guideBySlug, guideCategories } from '../../data/guides.js';
 import { graph, breadcrumbs, SITE } from '../../data/seo.js';
 import '../../styles/guides.css';
+import { tools } from '../../data/tools.js';
 
 const title = 'Shopify, Ecommerce & Marketing Guides | Codvilo';
 const description = 'Free, detailed guides for brand owners: Shopify costs and SEO, starting a clothing brand, selling on Instagram, product photography and website prices.';
@@ -62,6 +63,19 @@ const jsonld = graph(
           </div>
         </div>
       ))}
+      <div class="gd-group" id="tools">
+        <div class="gd-group__h"><h2>Free tools</h2><a class="mono" href="/tools/" style="color:var(--accent)">All tools →</a></div>
+        <div class="gd-cards gd-cards--index">
+          {tools.map((t) => (
+            <a class="gd-card" href={`/tools/${t.slug}/`} data-fade>
+              <span class="mono">{t.eyebrow}</span>
+              <h3 class="display" style="margin-top:14px;font-size:22px;font-weight:450;letter-spacing:-0.035em;line-height:1.2">{t.title}</h3>
+              <p>{t.description}</p>
+              <span class="gd-card__go">Open tool <Fragment set:html={ARR} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
   <section class="cta cta--mini dark" data-theme="dark">

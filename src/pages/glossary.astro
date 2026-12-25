@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { glossary } from '../data/glossary.js';
+import { graph, breadcrumbs, SITE } from '../data/seo.js';
+import '../styles/guides.css';
+import '../styles/tools.css';
+
+const title = `Ecommerce & Marketing Glossary: ${glossary.length} Terms | Codvilo`;
+const description = 'Plain-language definitions of ecommerce, Shopify, SEO and marketing terms: conversion rate, AOV, ROAS, landed cost, margin, SKU, UTM and more.';
+const terms = [...glossary].sort((a, b) => a.t.replace(/^\d+\s*/, '').localeCompare(b.t.replace(/^\d+\s*/, '')));
+const idOf = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const letterOf = (t) => t.replace(/^\d+\s*/, '')[0].toUpperCase();
+const letters = [...new Set(terms.map((x) => letterOf(x.t)))];
+const jsonld = graph(
+  { '@type': 'DefinedTermSet', '@id': `${SITE}/glossary/#set`, name: 'Codvilo ecommerce & marketing glossary', url: `${SITE}/glossary/`,
+    hasDefinedTerm: terms.map((x) => ({ '@type': 'DefinedTerm', name: x.t, description: x.d, url: `${SITE}/glossary/#${idOf(x.t)}`, inDefinedTermSet: { '@id': `${SITE}/glossary/#set` } })) },
+  breadcrumbs([['Home', '/'], ['Glossary', '/glossary/']]),
+);
+---
+<Base title={title} description={description} path="/glossary/" jsonld={jsonld}>
+  <section class="gd-hero dark" data-theme="dark">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><span>Glossary</span></nav>
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Glossary · {terms.length} terms</p>
+      <h1 class="display gd-title" data-split>Ecommerce terms, <span class="tone">explained simply.</span></h1>
+      <p class="gd-lede" data-fade>The words you’ll meet when running an online store, from AOV to UTM, in plain language with links to go deeper.</p>
+      <nav class="gl-az" aria-label="Jump to letter" data-fade>{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
+    </div>
+  </section>
+  <section class="section light" data-theme="light">
+    <div class="wrap">
+      <label class="tl-f gl-search">Search the glossary<input type="search" placeholder="e.g. conversion, ROAS, SKU" data-gl-search /></label>
+      <p class="gl-empty" data-gl-empty>No terms match. Try another word, or <a href="/contact/">ask us directly</a>.</p>
+      {letters.map((l) => (
+        <div class="gl-letter" id={`letter-${l}`} data-gl-letter>
+          <h2>{l}</h2>
+          <div class="gl-terms">
+            {terms.filter((x) => letterOf(x.t) === l).map((x) => (
+              <article class="gl-term" id={idOf(x.t)} data-gl-term={`${x.t} ${x.d}`.toLowerCase()}>
+                <h3>{x.t}</h3>
+                <p>{x.d}</p>
+                {x.link && <a href={x.link[0]}>{x.link[1]} →</a>}
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="cta cta--mini dark" data-theme="dark">
+    <div class="wrap cta__inner">
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Keep learning</p>
+      <h2 class="display cta__title" data-split>Put it into practice <span class="tone">with our free tools.</span></h2>
+      <div class="hero__cta" data-fade>
+        <a class="btn btn--primary btn--lg" href="/tools/">Free tools <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+        <a class="btn btn--secondary btn--lg" href="/guides/">Read the guides</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/sub.js';
+    const input = document.querySelector('[data-gl-search]');
+    const terms = [...document.querySelectorAll('[data-gl-term]')];
+    const letters = [...document.querySelectorAll('[data-gl-letter]')];
+    const empty = document.querySelector('[data-gl-empty]');
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      terms.forEach((t) => { t.hidden = !!q && !t.dataset.glTerm.includes(q); });
+      letters.forEach((l) => { l.hidden = [...l.querySelectorAll('[data-gl-term]')].every((t) => t.hidden); });
+      empty.style.display = terms.every((t) => t.hidden) ? 'block' : 'none';
+    });
+  </script>
+</Base>

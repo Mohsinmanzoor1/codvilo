@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import { toolBySlug, tools } from '../../data/tools.js';
+import { graph, breadcrumbs, SITE } from '../../data/seo.js';
+import '../../styles/guides.css';
+import '../../styles/tools.css';
+
+const t = toolBySlug['profit-margin-calculator'];
+const url = `${SITE}/tools/${t.slug}/`;
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const faq = [
+  { q: 'How do I calculate profit margin on a product?', a: 'Profit margin = (selling price − total cost per sale) ÷ selling price × 100. Total cost per sale includes the product, packaging, shipping you pay, payment fees and the ad cost to win the sale.' },
+  { q: 'What is the difference between margin and markup?', a: 'Margin is profit as a share of the selling price. Markup is profit as a share of the cost. A product that costs $10 and sells for $20 has a 50% margin and a 100% markup.' },
+  { q: 'What is landed cost?', a: 'Landed cost is the full cost of getting one product ready to sell: the product itself plus packaging, labels and the shipping you absorb.' },
+  { q: 'What is break-even ROAS?', a: 'Break-even ROAS (return on ad spend) is the minimum revenue each $1 of ads must bring in before you lose money. It equals the selling price divided by the profit per sale before ad costs.' },
+  { q: 'What is a good profit margin for an online store?', a: 'It depends on the industry and price point. Many product brands aim for a retail price of at least 2–3 times landed cost so there is room for ads, discounts and returns.' },
+];
+const jsonld = graph(
+  { '@type': 'WebApplication', name: t.title, url, description: t.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#organization` } },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  breadcrumbs([['Home', '/'], ['Free tools', '/tools/'], [t.short, `/tools/${t.slug}/`]]),
+);
+---
+<Base title="Profit Margin & Product Pricing Calculator | Codvilo" description={t.description} path={`/tools/${t.slug}/`} jsonld={jsonld}>
+  <section class="gd-hero dark" data-theme="dark">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a></nav>
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>{t.eyebrow}</p>
+      <h1 class="display gd-title" data-split>Profit margin <span class="tone">& pricing calculator.</span></h1>
+      <p class="gd-lede" data-fade>Know exactly what you make on every sale. Enter your costs and price to see your margin, the most you can spend on ads, and suggested retail prices.</p>
+    </div>
+  </section>
+
+  <section class="section light" data-theme="light">
+    <div class="wrap">
+      <form class="tl-panel" data-margin onsubmit="return false">
+        <div class="tl-card">
+          <h2>Your product</h2>
+          <p>Use the cost for one unit. Every field updates the result instantly.</p>
+          <div class="tl-group">
+            <p class="mono">Costs per unit</p>
+            <div class="tl-row">
+              <label class="tl-f">Product cost<span class="tl-pre" data-pre="$"><input type="number" name="cost" min="0" step="0.5" value="9" inputmode="decimal" /></span><small>Manufacturing or wholesale price.</small></label>
+              <label class="tl-f">Packaging & labels<span class="tl-pre" data-pre="$"><input type="number" name="pack" min="0" step="0.1" value="1.5" inputmode="decimal" /></span></label>
+            </div>
+            <div class="tl-row">
+              <label class="tl-f">Shipping you pay<span class="tl-pre" data-pre="$"><input type="number" name="ship" min="0" step="0.5" value="2.5" inputmode="decimal" /></span><small>Average per order, if you offer free or discounted delivery.</small></label>
+              <label class="tl-f">Other costs<span class="tl-pre" data-pre="$"><input type="number" name="other" min="0" step="0.5" value="0" inputmode="decimal" /></span></label>
+            </div>
+          </div>
+          <div class="tl-group">
+            <p class="mono">Price & selling costs</p>
+            <div class="tl-row">
+              <label class="tl-f">Selling price<span class="tl-pre" data-pre="$"><input type="number" name="price" min="0" step="0.5" value="35" inputmode="decimal" /></span></label>
+              <label class="tl-f">Ad cost per sale<span class="tl-pre" data-pre="$"><input type="number" name="ads" min="0" step="0.5" value="6" inputmode="decimal" /></span><small>What you spend on ads to win one order (CAC). Use 0 if unsure.</small></label>
+            </div>
+            <div class="tl-row">
+              <label class="tl-f">Payment fee (%)<input type="number" name="pct" min="0" max="10" step="0.1" value="2.9" inputmode="decimal" /><small>Example rate; use your provider’s.</small></label>
+              <label class="tl-f">Fixed fee per order<span class="tl-pre" data-pre="$"><input type="number" name="fixed" min="0" step="0.05" value="0.30" inputmode="decimal" /></span></label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tl-out" aria-live="polite">
+          <p class="mono">Profit per sale</p>
+          <p class="tl-big"><span data-o="profit">$0</span><small data-o="marginSmall">0% margin</small></p>
+          <span class="tl-badge" data-o="badge">–</span>
+          <div class="tl-lines">
+            <div><span>Landed cost</span><b data-o="landed">$0</b></div>
+            <div><span>Payment fees</span><b data-o="fees">$0</b></div>
+            <div><span>Ad cost</span><b data-o="ads">$0</b></div>
+            <div class="is-total"><span>Total cost per sale</span><b data-o="total">$0</b></div>
+            <div><span>Margin</span><b data-o="margin">0%</b></div>
+            <div><span>Markup on landed cost</span><b data-o="markup">0%</b></div>
+            <div><span>Max ad spend per sale (break-even)</span><b data-o="maxAds">$0</b></div>
+            <div><span>Break-even ROAS</span><b data-o="roas">–</b></div>
+          </div>
+          <p class="mono" style="margin-top:20px">Suggested retail prices</p>
+          <div class="tl-prices">
+            <div><small>2× landed</small><b data-o="p2">$0</b></div>
+            <div><small>2.5× landed</small><b data-o="p25">$0</b></div>
+            <div><small>3× landed</small><b data-o="p3">$0</b></div>
+          </div>
+          <p class="tl-note">Estimates only. Taxes, returns and fixed business costs are not included.</p>
+          <a class="btn btn--primary btn--lg" href="/free-store-audit/">Get a free store audit <Fragment set:html={ARR} /></a>
+          <a class="tl-sub" href="/guides/how-to-start-a-clothing-brand/">How to price a clothing brand →</a>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <section class="section light" data-theme="light" style="padding-top:0">
+    <div class="wrap gd-layout">
+      <aside class="gd-toc"><p class="mono">More free tools</p><ol>{tools.filter((x) => x.slug !== t.slug).map((x) => <li><a href={`/tools/${x.slug}/`}>{x.short}</a></li>)}<li><a href="/glossary/">Ecommerce glossary</a></li></ol></aside>
+      <div class="gd-content">
+        <section class="gd-sec" style="padding-top:0">
+          <h2>The formulas</h2>
+          <div class="gd-table" role="region" aria-label="Formulas" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Number</th><th scope="col">Formula</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Landed cost</th><td>Product + packaging + shipping you pay + other costs</td></tr>
+                <tr><th scope="row">Payment fees</th><td>Price × fee % + fixed fee</td></tr>
+                <tr><th scope="row">Profit per sale</th><td>Price − landed cost − payment fees − ad cost</td></tr>
+                <tr><th scope="row">Margin</th><td>Profit ÷ price × 100</td></tr>
+                <tr><th scope="row">Markup</th><td>(Price − landed cost) ÷ landed cost × 100</td></tr>
+                <tr><th scope="row">Max ad spend per sale</th><td>Price − landed cost − payment fees</td></tr>
+                <tr><th scope="row">Break-even ROAS</th><td>Price ÷ max ad spend per sale</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="gd-tip"><b>Tip</b><span>If the price that gives you a healthy margin feels too high for your customers, change the product, the packaging or the production model, not the margin. More in our <a href="/guides/how-to-start-a-clothing-brand/">clothing brand guide</a>.</span></p>
+        </section>
+        <section class="gd-sec">
+          <h2>Frequently asked questions</h2>
+          <div class="faq__list">
+            {faq.map((f, i) => (
+              <details class="faq__item" open={i === 0}>
+                <summary><h3>{f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>{f.a}</p></div>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/sub.js';
+    import '../../scripts/tool-margin.js';
+  </script>
+</Base>

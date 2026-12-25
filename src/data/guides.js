@@ -167,7 +167,7 @@ export const guides = [
       { q: 'Are there fees on every Shopify sale?', a: 'Yes. Card payments have a processing fee per transaction, which depends on your plan and country. Using a third-party payment provider can add a Shopify transaction fee. Shopify lists current rates on its pricing page.' },
     ],
     cta: { text: 'Get a complete Shopify store for $799', href: '/services/shopify-development/#pricing' },
-    related: ['/services/shopify-development/', '/guides/shopify-vs-woocommerce/', '/guides/shopify-launch-checklist/', '/free-store-audit/'],
+    related: ['/tools/shopify-cost-calculator/', '/services/shopify-development/', '/guides/shopify-vs-woocommerce/', '/guides/shopify-launch-checklist/', '/free-store-audit/'],
     sources: [{ name: 'Shopify pricing', url: 'https://www.shopify.com/pricing' }],
   },
   {
@@ -399,7 +399,7 @@ export const guides = [
       { q: 'How can I get a free review of my Shopify store?', a: 'Use Codvilo’s free store audit at codvilo.com/free-store-audit. Mohsin reviews the store personally and emails the most valuable quick wins.' },
     ],
     cta: { text: 'Get a free store audit', href: '/free-store-audit/' },
-    related: ['/free-store-audit/', '/guides/shopify-seo-guide/', '/services/shopify-development/', '/services/photography-video/'],
+    related: ['/tools/profit-margin-calculator/', '/free-store-audit/', '/guides/shopify-seo-guide/', '/services/shopify-development/', '/services/photography-video/'],
     sources: [],
   },
 ];

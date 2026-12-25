@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import { toolBySlug, tools } from '../../data/tools.js';
+import { SHOPIFY_OFFER as O } from '../../data/services.js';
+import { graph, breadcrumbs, SITE } from '../../data/seo.js';
+import '../../styles/guides.css';
+import '../../styles/tools.css';
+
+const t = toolBySlug['shopify-cost-calculator'];
+// Shopify's published US prices, checked December 2026 (shopify.com/pricing).
+const PLANS = { basic: { name: 'Basic', m: 39, y: 29 }, grow: { name: 'Grow', m: 105, y: 79 }, advanced: { name: 'Advanced', m: 399, y: 299 } };
+const url = `${SITE}/tools/${t.slug}/`;
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const faq = [
+  { q: 'How much does a Shopify store cost per month?', a: 'Shopify plans cost $39 (Basic), $105 (Grow) or $399 (Advanced) a month paid monthly, or $29, $79 and $299 a month paid yearly. Most new stores spend $40–$150 a month in total once apps and payment fees are included.' },
+  { q: 'Are the payment fees in this calculator exact?', a: 'No. Card rates depend on your plan, country and payment provider. The calculator uses an example rate you can change; check shopify.com/pricing for your exact rate.' },
+  { q: 'What is the cheapest way to run a Shopify store?', a: 'Choose the Basic plan paid yearly, use a free theme, keep paid apps to a minimum and build the store yourself. You can upgrade when sales grow.' },
+  { q: 'Does the calculator include stock and shipping?', a: 'No. It covers the cost of running the store itself. Product, packaging and shipping costs are separate; use our profit margin calculator for those.' },
+];
+const jsonld = graph(
+  { '@type': 'WebApplication', name: t.title, url, description: t.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#organization` } },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  breadcrumbs([['Home', '/'], ['Free tools', '/tools/'], [t.short, `/tools/${t.slug}/`]]),
+);
+---
+<Base title="Shopify Store Cost Calculator (2026) | Free Tool | Codvilo" description={t.description} path={`/tools/${t.slug}/`} jsonld={jsonld}>
+  <section class="gd-hero dark" data-theme="dark">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a></nav>
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>{t.eyebrow}</p>
+      <h1 class="display gd-title" data-split>Shopify store <span class="tone">cost calculator.</span></h1>
+      <p class="gd-lede" data-fade>Change the numbers to see your monthly running cost and your first-year total. Plan prices are Shopify’s published US prices (December 2026).</p>
+    </div>
+  </section>
+
+  <section class="section light" data-theme="light">
+    <div class="wrap">
+      <form class="tl-panel" data-cost data-plans={JSON.stringify(PLANS)} data-codvilo={O.regularPrice} onsubmit="return false">
+        <div class="tl-card">
+          <h2>Your store</h2>
+          <p>Every field updates the result instantly.</p>
+
+          <div class="tl-group">
+            <p class="mono">Shopify plan</p>
+            <div class="tl-seg" role="radiogroup" aria-label="Shopify plan">
+              {Object.entries(PLANS).map(([k, p], i) => <label><input type="radio" name="plan" value={k} checked={i === 0} /><span>{p.name}</span></label>)}
+            </div>
+            <div class="tl-seg" role="radiogroup" aria-label="Billing" style="margin-top:10px">
+              <label><input type="radio" name="bill" value="y" checked /><span>Paid yearly</span></label>
+              <label><input type="radio" name="bill" value="m" /><span>Paid monthly</span></label>
+            </div>
+          </div>
+
+          <div class="tl-group">
+            <p class="mono">Apps, theme & domain</p>
+            <div class="tl-row">
+              <label class="tl-f">Paid apps<input type="number" name="apps" min="0" max="40" value="2" inputmode="numeric" /><small>Many essential apps have free plans.</small></label>
+              <label class="tl-f">Average cost per app / month<span class="tl-pre" data-pre="$"><input type="number" name="appCost" min="0" step="1" value="15" inputmode="decimal" /></span></label>
+            </div>
+            <div class="tl-row">
+              <label class="tl-f">Premium theme (one-time)<span class="tl-pre" data-pre="$"><input type="number" name="theme" min="0" step="1" value="0" inputmode="decimal" /></span><small>Leave at 0 for a free theme.</small></label>
+              <label class="tl-f">Domain / year<span class="tl-pre" data-pre="$"><input type="number" name="domain" min="0" step="1" value="15" inputmode="decimal" /></span></label>
+            </div>
+          </div>
+
+          <div class="tl-group">
+            <p class="mono">Store build</p>
+            <div class="tl-seg" role="radiogroup" aria-label="Who builds the store">
+              <label><input type="radio" name="build" value="diy" /><span>Do it myself</span></label>
+              <label><input type="radio" name="build" value="codvilo" checked /><span>Codvilo (${O.regularPrice})</span></label>
+              <label><input type="radio" name="build" value="other" /><span>Other quote</span></label>
+            </div>
+            <div class="tl-row" data-other hidden style="margin-top:12px">
+              <label class="tl-f">Quote amount<span class="tl-pre" data-pre="$"><input type="number" name="otherBuild" min="0" step="1" value="1500" inputmode="decimal" /></span></label>
+            </div>
+          </div>
+
+          <div class="tl-group">
+            <p class="mono">Sales & payment fees</p>
+            <div class="tl-row">
+              <label class="tl-f">Expected sales / month<span class="tl-pre" data-pre="$"><input type="number" name="sales" min="0" step="50" value="2000" inputmode="decimal" /></span></label>
+              <label class="tl-f">Average order value<span class="tl-pre" data-pre="$"><input type="number" name="aov" min="1" step="1" value="40" inputmode="decimal" /></span></label>
+            </div>
+            <div class="tl-row">
+              <label class="tl-f">Card fee (%)<input type="number" name="pct" min="0" max="10" step="0.1" value="2.9" inputmode="decimal" /><small>Example rate. Check yours on shopify.com/pricing.</small></label>
+              <label class="tl-f">Fixed fee per order<span class="tl-pre" data-pre="$"><input type="number" name="fixed" min="0" step="0.05" value="0.30" inputmode="decimal" /></span></label>
+            </div>
+          </div>
+
+          <div class="tl-group">
+            <p class="mono">Marketing (optional)</p>
+            <div class="tl-row">
+              <label class="tl-f">Ads & marketing / month<span class="tl-pre" data-pre="$"><input type="number" name="mkt" min="0" step="10" value="0" inputmode="decimal" /></span></label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tl-out" aria-live="polite">
+          <p class="mono">Monthly running cost</p>
+          <p class="tl-big"><span data-o="monthly">$0</span><small>/ month</small></p>
+          <div class="tl-lines">
+            <div><span>Shopify <b data-o="planName">Basic</b> plan</span><b data-o="plan">$0</b></div>
+            <div><span>Apps</span><b data-o="apps">$0</b></div>
+            <div><span>Domain</span><b data-o="domain">$0</b></div>
+            <div><span>Payment fees (est.)</span><b data-o="fees">$0</b></div>
+            <div><span>Marketing</span><b data-o="mkt">$0</b></div>
+            <div><span>One-time: build + theme</span><b data-o="once">$0</b></div>
+            <div class="is-total"><span>First-year total</span><b data-o="year1">$0</b></div>
+            <div><span>Each year after</span><b data-o="year2">$0</b></div>
+          </div>
+          <p class="tl-note">Estimates only, excluding stock, shipping and taxes. Shopify prices can vary by country.</p>
+          <a class="btn btn--primary btn--lg" href="/services/shopify-development/#pricing">Get a complete store for ${O.regularPrice} <Fragment set:html={ARR} /></a>
+          <a class="tl-sub" href="/guides/shopify-store-cost/">Read the full Shopify cost guide →</a>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <section class="section light" data-theme="light" style="padding-top:0">
+    <div class="wrap gd-layout">
+      <aside class="gd-toc"><p class="mono">More free tools</p><ol>{tools.filter((x) => x.slug !== t.slug).map((x) => <li><a href={`/tools/${x.slug}/`}>{x.short}</a></li>)}<li><a href="/glossary/">Ecommerce glossary</a></li></ol></aside>
+      <div class="gd-content">
+        <section class="gd-sec" style="padding-top:0">
+          <h2>How this calculator works</h2>
+          <p>It adds up the two kinds of Shopify cost. <b>Monthly costs</b> are your plan, paid apps, domain (spread across the year), estimated card fees on your sales and any marketing budget. <b>One-time costs</b> are the store build and a premium theme, if you buy one.</p>
+          <p>Card fees are estimated as your monthly sales × the percentage fee, plus the fixed fee × the number of orders (sales ÷ average order value).</p>
+          <p class="gd-tip"><b>Tip</b><span>Paying yearly saves about 25% on the Basic plan, and most new stores need only three to five apps. See the <a href="/guides/shopify-store-cost/">full price breakdown</a>.</span></p>
+        </section>
+        <section class="gd-sec">
+          <h2>Frequently asked questions</h2>
+          <div class="faq__list">
+            {faq.map((f, i) => (
+              <details class="faq__item" open={i === 0}>
+                <summary><h3>{f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>{f.a}</p></div>
+              </details>
+            ))}
+          </div>
+          <p class="gd-sources">Source: <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify pricing</a>, checked December 2026.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/sub.js';
+    import '../../scripts/tool-cost.js';
+  </script>
+</Base>

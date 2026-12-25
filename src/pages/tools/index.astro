@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tools } from '../../data/tools.js';
+import { glossary } from '../../data/glossary.js';
+import { graph, breadcrumbs, SITE } from '../../data/seo.js';
+import '../../styles/guides.css';
+import '../../styles/tools.css';
+
+const title = 'Free Ecommerce Tools & Calculators | Codvilo';
+const description = 'Free tools for online store owners: Shopify cost calculator, profit margin and pricing calculator, interactive launch checklist and an ecommerce glossary.';
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const jsonld = graph(
+  { '@type': 'CollectionPage', url: `${SITE}/tools/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` },
+    mainEntity: { '@type': 'ItemList', itemListElement: [...tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/tools/${t.slug}/`, name: t.title })), { '@type': 'ListItem', position: tools.length + 1, url: `${SITE}/glossary/`, name: 'Ecommerce glossary' }] } },
+  breadcrumbs([['Home', '/'], ['Free tools', '/tools/']]),
+);
+---
+<Base title={title} description={description} path="/tools/" jsonld={jsonld}>
+  <section class="gd-hero dark" data-theme="dark">
+    <div class="wrap">
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Free tools</p>
+      <h1 class="display gd-title" data-split>Free tools for <span class="tone">store owners.</span></h1>
+      <p class="gd-lede" data-fade>Calculators and checklists to plan your store, price your products and launch with confidence. Free, no sign-up.</p>
+    </div>
+  </section>
+  <section class="section light" data-theme="light">
+    <div class="wrap">
+      <div class="tl-cards">
+        {tools.map((t) => (
+          <a class="gd-card" href={`/tools/${t.slug}/`} data-fade>
+            <i aria-hidden="true">{t.icon}</i>
+            <span class="mono">{t.eyebrow}</span>
+            <h2 class="display">{t.title}</h2>
+            <p>{t.description}</p>
+            <span class="gd-card__go">Open tool <Fragment set:html={ARR} /></span>
+          </a>
+        ))}
+      </div>
+      <a class="gd-card" href="/glossary/" data-fade style="margin-top:12px;min-height:0">
+        <span class="mono">Learn · {glossary.length} terms</span>
+        <h2 class="display">Ecommerce & marketing glossary</h2>
+        <p>AOV, ROAS, landed cost, SKU, UTM and more, explained in plain language.</p>
+        <span class="gd-card__go">Open glossary <Fragment set:html={ARR} /></span>
+      </a>
+    </div>
+  </section>
+  <section class="cta cta--mini dark" data-theme="dark">
+    <div class="wrap cta__inner">
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>Need more than a tool?</p>
+      <h2 class="display cta__title" data-split>Get a personal review <span class="tone">of your store.</span></h2>
+      <div class="hero__cta" data-fade>
+        <a class="btn btn--primary btn--lg" href="/free-store-audit/">Free store audit <Fragment set:html={ARR} /></a>
+        <a class="btn btn--secondary btn--lg" href="/guides/">Read the guides</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/sub.js';
+  </script>
+</Base>

@@ -174,7 +174,7 @@ export const moreGuides = [
       { q: 'How do I get my first customers?', a: 'Start with people who already follow you, build a waitlist before launch, send samples to creators in your niche, and post consistently on Instagram and TikTok. Then use small, targeted ads.' },
     ],
     cta: { text: 'Launch your clothing brand on Shopify for $799', href: '/services/shopify-for-fashion-brands/' },
-    related: ['/services/shopify-for-fashion-brands/', '/guides/product-photography-guide/', '/guides/how-to-sell-on-instagram/', '/guides/shopify-launch-checklist/'],
+    related: ['/tools/profit-margin-calculator/', '/services/shopify-for-fashion-brands/', '/guides/product-photography-guide/', '/guides/how-to-sell-on-instagram/', '/guides/shopify-launch-checklist/'],
     sources: [],
   },
 
@@ -342,7 +342,7 @@ export const moreGuides = [
       { q: 'Should my Shopify store have a blog?', a: 'A blog helps you rank for the questions customers ask before buying, and gives you content for email and social. Link each post to relevant products and collections.' },
     ],
     cta: { text: 'Get a free SEO and conversion audit of your store', href: '/free-store-audit/' },
-    related: ['/free-store-audit/', '/services/shopify-development/', '/guides/shopify-launch-checklist/', '/guides/shopify-store-not-getting-sales/'],
+    related: ['/glossary/', '/free-store-audit/', '/services/shopify-development/', '/guides/shopify-launch-checklist/', '/guides/shopify-store-not-getting-sales/'],
     sources: [],
   },
 
@@ -636,7 +636,7 @@ export const moreGuides = [
       { q: 'Do I own my website after it’s built?', a: 'You should. Make sure the quote states that you own the domain, accounts, design and content, and that everything is handed over at the end.' },
     ],
     cta: { text: 'Get a clear, fixed quote for your website', href: '/contact/?service=website-design' },
-    related: ['/services/website-design/', '/guides/shopify-store-cost/', '/services/branding/', '/work/'],
+    related: ['/tools/shopify-cost-calculator/', '/services/website-design/', '/guides/shopify-store-cost/', '/services/branding/', '/work/'],
     sources: [{ name: 'Shopify pricing', url: 'https://www.shopify.com/pricing' }],
   },
 
@@ -980,7 +980,7 @@ export const moreGuides = [
       { q: 'Should I launch before everything is perfect?', a: 'Yes, as long as the basics work: products, payments, shipping, policies and a tested checkout. You will learn more from real customers than from waiting.' },
     ],
     cta: { text: 'Want it done for you? Complete Shopify store for $799', href: '/services/shopify-development/#pricing' },
-    related: ['/services/shopify-development/', '/guides/shopify-seo-guide/', '/guides/shopify-store-cost/', '/free-store-audit/'],
+    related: ['/tools/shopify-launch-checklist/', '/services/shopify-development/', '/guides/shopify-seo-guide/', '/guides/shopify-store-cost/', '/free-store-audit/'],
     sources: [],
   },
 ];

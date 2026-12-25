@@ -4,6 +4,7 @@ import { projects } from '../data/projects.js';
 import { SITE, EMAIL, BEHANCE, FAQ } from '../data/seo.js';
 import { services, SHOPIFY_OFFER as O, dealActive } from '../data/services.js';
 import { guides } from '../data/guides.js';
+import { tools } from '../data/tools.js';
 const usd = (n) => 'US$' + n;
 
 export function GET() {
@@ -36,6 +37,11 @@ ${services.map((s) => `- [${s.title}](${SITE}/services/${s.slug}/): ${s.descript
 ## Guides
 
 ${guides.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/): ${g.answer}`).join('\n')}
+
+## Free tools
+
+${tools.map((t) => `- [${t.title}](${SITE}/tools/${t.slug}/): ${t.description}`).join('\n')}
+- [Ecommerce glossary](${SITE}/glossary/): plain-language definitions of ecommerce, Shopify, SEO and marketing terms.
 
 ## About
 

@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import { toolBySlug, tools } from '../../data/tools.js';
+import { guideBySlug } from '../../data/guides.js';
+import { graph, breadcrumbs, SITE } from '../../data/seo.js';
+import '../../styles/guides.css';
+import '../../styles/tools.css';
+
+const t = toolBySlug['shopify-launch-checklist'];
+const g = guideBySlug['shopify-launch-checklist'];
+// Checklist groups come straight from the launch checklist guide, so both stay in sync.
+const groups = g.sections
+  .map((s, i) => ({ h: s.h.replace(/^\d+\.\s*/, ''), id: `g${i}`, items: [...(s.steps || []), ...(s.list || [])] }))
+  .filter((s) => s.items.length && !/mistakes|marketing plan/i.test(s.h));
+const total = groups.reduce((a, s) => a + s.items.length, 0);
+const url = `${SITE}/tools/${t.slug}/`;
+const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+const jsonld = graph(
+  { '@type': 'WebApplication', name: t.title, url, description: t.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#organization` } },
+  { '@type': 'HowTo', name: 'Shopify store launch checklist', totalTime: 'P2D',
+    step: groups.map((s, i) => ({ '@type': 'HowToSection', position: i + 1, name: s.h, itemListElement: s.items.map((x, j) => ({ '@type': 'HowToStep', position: j + 1, text: x.replace(/<[^>]+>/g, '') })) })) },
+  breadcrumbs([['Home', '/'], ['Free tools', '/tools/'], [t.short, `/tools/${t.slug}/`]]),
+);
+---
+<Base title="Interactive Shopify Launch Checklist (70+ Checks) | Codvilo" description={t.description} path={`/tools/${t.slug}/`} jsonld={jsonld}>
+  <section class="gd-hero dark" data-theme="dark">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb" data-fade><a href="/">Home</a><span>/</span><a href="/tools/">Free tools</a></nav>
+      <p class="tag tag--dark" data-fade><i class="tag__dots"></i>{t.eyebrow}</p>
+      <h1 class="display gd-title" data-split>Shopify launch <span class="tone">checklist.</span></h1>
+      <p class="gd-lede" data-fade>{total} checks to get your store ready to sell. Tick them off as you go; your progress is saved in this browser, so you can come back any time.</p>
+    </div>
+  </section>
+
+  <section class="section light" data-theme="light">
+    <div class="wrap gd-layout ck-page">
+      <aside class="gd-toc">
+        <p class="mono">Sections</p>
+        <ol>{groups.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}</ol>
+        <a class="gd-toc__cta" href="/services/shopify-development/#pricing">Want it done for you? <Fragment set:html={ARR} /></a>
+      </aside>
+      <div data-check data-total={total}>
+        <div class="ck-bar">
+          <span class="ck-bar__n"><span data-done>0</span> / {total}</span>
+          <span class="ck-bar__track" aria-hidden="true"><i data-fill></i></span>
+          <span class="mono" data-pct style="font-size:12px;color:#9d92ff">0% ready</span>
+          <button type="button" data-print>Print</button>
+          <button type="button" data-reset>Reset</button>
+        </div>
+        {groups.map((s, i) => (
+          <details class="ck-sec" id={s.id} open={i < 2} data-group>
+            <summary><h2>{s.h}</h2><span class="mono"><span data-gdone>0</span> / {s.items.length}</span></summary>
+            {s.items.map((x, j) => (
+              <label class="ck-item"><input type="checkbox" data-key={`${s.id}-${j}`} /><span set:html={x} /></label>
+            ))}
+          </details>
+        ))}
+        <aside class="gd-cta dark" style="margin-top:24px">
+          <p class="tag tag--dark"><i class="tag__dots"></i>Codvilo</p>
+          <p class="display">Rather skip the checklist? We build and launch complete Shopify stores, every item ticked.</p>
+          <div class="gd-cta__btns">
+            <a class="btn btn--primary btn--lg" href="/services/shopify-development/#pricing">See the $799 store <Fragment set:html={ARR} /></a>
+            <a class="btn btn--secondary btn--lg" href="/guides/shopify-launch-checklist/">Read the full guide</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="section light gd-more" data-theme="light">
+    <div class="wrap">
+      <p class="tag"><i class="tag__dots"></i>More free tools</p>
+      <div class="gd-cards">
+        {tools.filter((x) => x.slug !== t.slug).map((x) => (
+          <a class="gd-card" href={`/tools/${x.slug}/`}><span class="mono">{x.eyebrow}</span><h2 class="display">{x.title}</h2><span class="gd-card__go">Open tool <Fragment set:html={ARR} /></span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/sub.js';
+    import '../../scripts/tool-checklist.js';
+  </script>
+</Base>

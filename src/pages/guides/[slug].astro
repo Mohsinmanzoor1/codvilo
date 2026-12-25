@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { guides, guideBySlug } from '../../data/guides.js';
 import { serviceBySlug } from '../../data/services.js';
+import { toolBySlug } from '../../data/tools.js';
 import { graph, breadcrumbs, SITE } from '../../data/seo.js';
 import '../../styles/guides.css';
 
@@ -13,10 +14,11 @@ const url = `${SITE}/guides/${g.slug}/`;
 const ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>';
 const nice = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const labelFor = (href) => {
-  const m = href.match(/^\/(guides|services)\/([^/]+)\/$/);
+  const m = href.match(/^\/(guides|services|tools)\/([^/]+)\/$/);
+  if (m?.[1] === 'tools' && toolBySlug[m[2]]) return `Free tool: ${toolBySlug[m[2]].title}`;
   if (m?.[1] === 'guides' && guideBySlug[m[2]]) return `Guide: ${guideBySlug[m[2]].title}`;
   if (m?.[1] === 'services' && serviceBySlug[m[2]]) return serviceBySlug[m[2]].title;
-  return { '/free-store-audit/': 'Free store audit', '/work/': 'Our work & case studies', '/contact/': 'Contact us' }[href] || href;
+  return { '/free-store-audit/': 'Free store audit', '/work/': 'Our work & case studies', '/contact/': 'Contact us', '/glossary/': 'Ecommerce & marketing glossary' }[href] || href;
 };
 // Other guides: same category first, then the rest.
 const others = [...guides.filter((x) => x.slug !== g.slug && x.category === g.category), ...guides.filter((x) => x.slug !== g.slug && x.category !== g.category)].slice(0, 4);

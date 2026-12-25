@@ -313,7 +313,7 @@ export const guides3 = [
       { q: 'Is Shopify or Wix better for SEO?', a: 'Both have the SEO tools you need. Your content, speed and links matter more than the platform.' },
     ],
     cta: { text: 'Build your store on Shopify for $799', href: '/services/shopify-development/#pricing' },
-    related: ['/guides/shopify-vs-woocommerce/', '/guides/shopify-store-cost/', '/services/shopify-development/', '/free-store-audit/'],
+    related: ['/tools/shopify-cost-calculator/', '/guides/shopify-vs-woocommerce/', '/guides/shopify-store-cost/', '/services/shopify-development/', '/free-store-audit/'],
     sources: [{ name: 'Shopify pricing', url: 'https://www.shopify.com/pricing' }],
   },
 
@@ -797,7 +797,7 @@ export const guides3 = [
       { q: 'How do I get more email subscribers?', a: 'Offer a clear reason to join, such as early access or a first-order offer, use a sign-up pop-up and footer form, enable the checkout opt-in and invite your social followers.' },
     ],
     cta: { text: 'Get a Shopify store set up with email sign-up and tracking', href: '/services/shopify-development/' },
-    related: ['/guides/shopify-store-not-getting-sales/', '/guides/eid-sale-marketing-ideas/', '/services/shopify-development/', '/free-store-audit/'],
+    related: ['/glossary/', '/guides/shopify-store-not-getting-sales/', '/guides/eid-sale-marketing-ideas/', '/services/shopify-development/', '/free-store-audit/'],
     sources: [],
   },
 

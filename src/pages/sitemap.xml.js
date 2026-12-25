@@ -4,6 +4,7 @@ import { SITE } from '../data/seo.js';
 import { services } from '../data/services.js';
 import { shootsWithWork } from '../data/shoots.js';
 import { guides } from '../data/guides.js';
+import { tools } from '../data/tools.js';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -17,6 +18,9 @@ export function GET() {
     { loc: '/free-store-audit/', priority: '0.8', freq: 'monthly' },
     { loc: '/about/', priority: '0.7', freq: 'monthly' },
     { loc: '/pricing/', priority: '0.8', freq: 'monthly' },
+    { loc: '/tools/', priority: '0.7', freq: 'monthly' },
+    ...tools.map((t) => ({ loc: `/tools/${t.slug}/`, priority: '0.7', freq: 'monthly' })),
+    { loc: '/glossary/', priority: '0.6', freq: 'monthly' },
     { loc: '/guides/', priority: '0.7', freq: 'weekly' },
     ...guides.map((g) => ({ loc: `/guides/${g.slug}/`, priority: '0.7', freq: 'monthly' })),
     ...(shootsWithWork().length ? [{ loc: '/work/shoots/', priority: '0.8', freq: 'monthly' }] : []),
