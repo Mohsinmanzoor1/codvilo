@@ -3,6 +3,9 @@
 export const SITE = 'https://codvilo.com';
 export const EMAIL = 'hello.codvilo@gmail.com';
 export const BEHANCE = 'https://www.behance.net/Mohammad-Mohsin';
+// Cloudflare Web Analytics site token (public; from Analytics & Logs → Web Analytics → codvilo.com → Manage site → JS snippet).
+// Leave empty to load no analytics script.
+export const CF_ANALYTICS_TOKEN = '';
 export const OG_IMAGE = `${SITE}/og.jpg`;
 
 export const SERVICES = [

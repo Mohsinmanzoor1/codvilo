@@ -4,7 +4,7 @@ import '@fontsource-variable/geist-mono/wght.css';
 import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { graph, OG_IMAGE } from '../data/seo.js';
+import { graph, OG_IMAGE, CF_ANALYTICS_TOKEN } from '../data/seo.js';
 import { dealActive, SHOPIFY_OFFER } from '../data/services.js';
 
 interface Props {
@@ -63,6 +63,7 @@ const url = `https://codvilo.com${path}`;
     <script is:inline define:vars={{ dealEnds: SHOPIFY_OFFER.deal.endsAt }}>
       if (Date.now() > new Date(dealEnds).getTime()) { document.documentElement.classList.remove('deal-live'); document.documentElement.classList.add('deal-over'); }
     </script>
+    {CF_ANALYTICS_TOKEN && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })} is:inline></script>}
   </head>
   <body>
     <header class="nav" data-nav>
